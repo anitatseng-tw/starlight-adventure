@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="從唯非的選單進入更衣室，試穿數學探險服裝與髮型。">
+<title>唯非的更衣室</title><style>:root{color-scheme:light;font-family:"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#4c2b59;background:#f5eafb}
+*{box-sizing:border-box}body{margin:0} [hidden]{display:none!important}h1,h2,p{margin:0}
+button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7b3daa;outline-offset:3px}
+.home{min-height:100svh;display:grid;place-items:center;padding:24px;background:linear-gradient(90deg,#30204e72,#33205026),url("assets/entrance-1.png") center/cover}
+.entrance{width:min(100%,420px);text-align:center;border:2px solid #efc887;border-radius:34px;padding:40px 32px;background:#fff5f7f5;box-shadow:0 16px 70px #39284d66}
+.brand{font-weight:650;color:#6c4c79}.entrance h1{font-size:clamp(2.1rem,6vw,3.2rem);margin:8px 0 26px}.room-entry,.back,#reset{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:16px;border:1px solid #aa78bc;min-height:42px;text-decoration:none;color:#563263;background:#fff4f4;font-weight:700}.room-entry{min-width:200px;background:#75428d;color:white;border:2px solid #d9b8ed;padding:15px 24px;font-size:1.25rem;box-shadow:0 5px 0 #e9c599}
+#room{max-width:1536px;margin:auto;padding:12px}header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:0 0 10px}header h1{font-size:1.5rem;text-align:center}header .back{justify-self:start}#reset{justify-self:end}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#c9a4c3}
+canvas{display:block;width:100%;height:auto}
+.closet{position:absolute;left:64.9%;right:4.15%;top:10%;bottom:22%;display:flex;flex-direction:column;gap:clamp(5px,0.75vw,11px);min-height:0}
+.closet h2{text-align:center;height:clamp(29px,4.35vw,64px);padding-top:2px;font-size:clamp(13px,1.74vw,23px);line-height:1.15;color:#fff8eb;text-shadow:0 1px 2px #4f2b64;white-space:nowrap}
+.types,.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.types button,.categories button{font-size:clamp(14px,1.5vw,19px);border:1px solid #f9d2a2;border-radius:9px;min-height:30px;padding:3px 1px;background:#fff0df;color:#573555;font-weight:700}
+button[aria-pressed=true]{background:#75428d;color:#fff;box-shadow:inset 0 0 0 1px #efc5ec}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:7px;overflow:auto;flex:1;min-height:0;padding:3px;scrollbar-color:#c79dde #886581}
+.card{display:grid;grid-template-rows:1fr auto auto;justify-items:center;gap:2px;min-width:0;min-height:75px;padding:5px 3px;border:2px solid #e4b178;border-radius:11px;background:#fff0e5;color:#573555;text-align:center}
+.card[aria-pressed=true]{border-color:#ffe5a0;background:#f4def8;color:#4d295e;box-shadow:0 0 0 1px #ffd578}.card img{max-width:100%;width:100%;height:clamp(49px,8.2vw,120px);object-fit:contain}.card strong{font-size:clamp(13px,1.35vw,18px);line-height:1.15}.card small{font-size:.78rem;color:#714960;line-height:1.15}.card .empty-mark{height:clamp(49px,8.2vw,120px);display:grid;place-items:center;font-size:1.3rem}
+#status{color:#fff6ef;background:#604363;padding:4px 8px;border-radius:8px;font-size:.9rem;min-height:27px}.demo{margin:10px 4px;color:#634b6e}
+@media(max-width:760px){#room{padding:8px}header h1{font-size:1.1rem}header a,#reset{font-size:.84rem;padding:5px 7px}.stage{display:flex;flex-direction:column;background:#ead3ee}canvas{align-self:center;width:145%;max-width:none;margin-left:45%;}.closet{position:static;padding:12px;gap:8px}.closet h2{align-self:center;height:auto;padding:5px 16px;font-size:1.1rem;background:#75428d;border-radius:999px}.cards{overflow:visible}.card img,.card .empty-mark{height:78px}#status{min-height:27px}}
+.cards{grid-auto-rows:max-content}
+.card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:7px 4px;overflow-wrap:anywhere}
+.card img,.card .empty-mark{flex:none;height:clamp(60px,7.4vw,112px)}
+.card strong,.card small{display:block}
+@media(min-width:761px){#room{max-width:min(1536px,calc((100svh - 80px)*1.5 + 24px))}}
+@media(max-width:760px){.card img,.card .empty-mark{height:78px}}
+
+/* Use the room's lavender and antique gold for its entrance plaque. */
+.home{
+  isolation:isolate;
+  position:relative;
+  min-height:100svh;
+  padding:38px 22px;
+  background:
+    radial-gradient(ellipse at 49% 44%,#41265330 0%,#2e183c2e 36%,#1e10236b 100%),
+    url("assets/entrance-2.png") 44% 48%/cover;
+}
+.entrance{
+  position:relative;
+  width:min(100%,390px);
+  padding:60px clamp(25px,7vw,52px) 48px;
+  isolation:isolate;
+  color:#fff5ee;
+  border:1px solid #e8bb79;
+  border-radius:48% 48% 28px 28px / 22% 22% 28px 28px;
+  background:radial-gradient(ellipse at top,#b886c8 0%,#885799 42%,#603c76 100%);
+  box-shadow:0 0 0 4px #4e305565, 0 0 0 5px #e0b58790,0 20px 48px #24142c70,inset 0 0 28px #5c286e50;
+}
+.entrance::before{
+  content:"";position:absolute;inset:8px;z-index:-1;pointer-events:none;
+  border:1px solid #ffe5b29c;border-radius:inherit;
+  background:linear-gradient(155deg,#fff4e323,transparent 55%);
+}
+.entrance-star{
+  position:absolute;top:-20px;left:50%;translate:-50%;
+  width:45px;height:45px;display:grid;place-items:center;
+  border:1px solid #ffe4aa;border-radius:50%;color:#fff5bd;
+  background:radial-gradient(circle at 35% 28%,#b67bc6,#683d80 73%);
+  box-shadow:0 0 0 3px #70497c,0 0 0 4px #e9bc79,0 4px 14px #301e3b90;
+  font-family:Georgia,serif;font-size:25px;text-shadow:0 0 8px #ffd57b;
+}
+.entrance .brand{color:#fff0de;font-size:.94rem;font-weight:550;letter-spacing:.09em}
+.entrance h1{
+  margin:10px 0 25px;
+  color:#fff7f0;
+  font-family:"Songti TC","Noto Serif TC",serif;
+  font-size:clamp(2.5rem,7vw,3.25rem);font-weight:700;letter-spacing:.13em;
+  text-indent:.13em;text-shadow:0 2px 3px #3f214d99;
+}
+.entrance h1::after{
+  content:"";display:block;height:1px;width:74%;margin:15px auto 0;
+  background:linear-gradient(90deg,transparent,#edc991,transparent);
+}
+.room-entry{
+  width:100%;min-width:0;gap:13px;min-height:57px;
+  border:1px solid #ffe5ad;border-radius:999px;
+  background:linear-gradient(180deg,#fff2cc,#edc586);color:#542f54;
+  box-shadow:inset 0 0 0 3px #fff3d898,0 4px 0 #9f6a49,0 8px 16px #3a214670;
+  letter-spacing:.08em;
+  transition:background .15s,translate .15s;
+}
+.room-entry span{font-family:Georgia,serif;font-size:1rem;color:#80586b}
+.room-entry:hover{background:linear-gradient(180deg,#fff8dd,#f6d7a0);translate:0 -2px}
+.room-entry:active{translate:0 2px}
+.room-entry:focus-visible{outline-color:#fff8e2}
+@media(prefers-reduced-motion:reduce){.room-entry{transition:none}}
+
+/* iPad landscape keeps the character visible while browsing the wardrobe. */
+@media (orientation:landscape) and (max-width:1180px){
+  #room{max-width:min(100%,calc((100svh - 65px)*1.5 + 16px));padding:8px}
+  header h1{font-size:1.2rem}
+  header a,#reset{min-height:36px;font-size:.85rem;padding:5px 9px}
+  .stage{display:block}
+  canvas{width:100%;margin-left:0}
+  .closet{position:absolute;left:64.9%;right:4.15%;top:10%;bottom:22%;padding:0;gap:5px}
+  .closet h2{align-self:stretch;height:clamp(24px,4vw,46px);padding:2px 0 0;font-size:clamp(12px,1.7vw,20px);background:none;border-radius:0}
+  .types button,.categories button{min-height:27px;font-size:clamp(12px,1.55vw,17px)}
+  .cards{overflow:auto}
+  .card img,.card .empty-mark{height:clamp(44px,7.3vw,82px)}
+  #status{font-size:.78rem;min-height:23px}
+}
+</style>
+
+<style>.card.locked-item img{filter:saturate(.5);opacity:.65}.card.locked-item small{color:#725138}#lockedPreview{border:3px double #c4a36e;border-radius:16px;background:#fff5e5;color:#654d39;text-align:center;width:min(360px,90vw);padding:20px}#lockedPreview::backdrop{background:#21172b88}#lockedPreview img{width:180px;max-width:100%;object-fit:contain}#lockedPreview button{padding:8px 22px;border:1px solid #b99a62;border-radius:9px;background:#9271af;color:white}</style></head>
+<body>
+<main>
+<section id="home" class="home" aria-labelledby="home-title">
+  <div class="entrance">
+    <span class="entrance-star" aria-hidden="true">✦</span>
+    <p class="brand">唯非學習探險島</p>
+    <h1 id="home-title">主選單</h1>
+    <a class="room-entry" href="#dressing-room"><span aria-hidden="true">✧</span>更衣室<span aria-hidden="true">✧</span></a>
+  </div>
+</section>
+<section id="room" hidden aria-labelledby="room-title">
+  <header><a class="back" href="index.html#town">返回星光小鎮</a><h1 id="room-title">更衣室</h1><button id="reset">恢復初始搭配</button></header>
+  <div class="stage">
+    <canvas id="scene" width="1536" height="1024" role="img" aria-label="唯非站在更衣室的換裝預覽"></canvas>
+    <section class="closet" aria-labelledby="closet-title">
+      <h2 id="closet-title">我的衣櫃</h2>
+      <div class="types" aria-label="換裝項目">
+        <button data-kind="outfit" aria-pressed="true">服裝</button><button data-kind="hair" aria-pressed="false">髮型</button><button data-kind="accessory" aria-pressed="false">配件</button>
+      </div>
+      <div class="categories" aria-label="取得來源">
+        <button data-filter="all" aria-pressed="true">全部</button><button data-filter="reward" aria-pressed="false">學科獎勵</button><button data-filter="shop" aria-pressed="false">星星商店</button>
+      </div>
+      <div id="cards" class="cards" aria-label="可試穿的素材"></div>
+      <p id="status" role="status">正在載入更衣室素材…</p>
+    </section>
+  </div>
+  <p class="demo">未解鎖的服飾可查看預覽，取得後才可穿戴。</p>
+</section>
+</main>
+<script>const embedded={"assets/thumbs/item-anping-laneway-cat.png":"assets/thumbs/item-anping-laneway-cat.png","assets/thumbs/item-mataan-palakaw-model.png":"assets/thumbs/item-mataan-palakaw-model.png","assets/thumbs/hair-ponytail.png":"assets/thumbs/hair-ponytail.png","assets/thumbs/fraction-dessert.png":"assets/thumbs/fraction-dessert.png","assets/thumbs/hair-double-buns.png":"assets/thumbs/hair-double-buns.png","assets/thumbs/berry-star-mage.png":"assets/thumbs/berry-star-mage.png","assets/thumbs/hair-braids.png":"assets/thumbs/hair-braids.png","assets/thumbs/hair-spring-low-chignon.png":"assets/thumbs/hair-spring-low-chignon.png","assets/thumbs/item-star-pearl-pins.png":"assets/thumbs/item-star-pearl-pins.png","assets/thumbs/item-cat-puppet-ginger.png":"assets/thumbs/item-cat-puppet-ginger.png","assets/thumbs/hair-gray.png":"assets/thumbs/hair-gray.png","assets/thumbs/mixing-atelier.png":"assets/thumbs/mixing-atelier.png","assets/thumbs/anping-explorer.png":"assets/thumbs/anping-explorer.png","assets/thumbs/yellow-bird.png":"assets/thumbs/yellow-bird.png","assets/thumbs/item-anping-arch-beret.png":"assets/thumbs/item-anping-arch-beret.png","assets/thumbs/item-white-night-blue-flame-staff.png":"assets/thumbs/item-white-night-blue-flame-staff.png","assets/thumbs/hair-tamsui-loops.png":"assets/thumbs/hair-tamsui-loops.png","assets/thumbs/item-sakura-beret.png":"assets/thumbs/item-sakura-beret.png","assets/thumbs/blue.png":"assets/thumbs/blue.png","assets/thumbs/hair-pink.png":"assets/thumbs/hair-pink.png","assets/thumbs/mataan-wetland-explorer.png":"assets/thumbs/mataan-wetland-explorer.png","assets/thumbs/item-coral-cloud-bag.png":"assets/thumbs/item-coral-cloud-bag.png","assets/thumbs/sage.png":"assets/thumbs/sage.png","assets/thumbs/item-fox-story-plush.png":"assets/thumbs/item-fox-story-plush.png","assets/thumbs/hair-cat-bob.png":"assets/thumbs/hair-cat-bob.png","assets/thumbs/yellow-raincoat.png":"assets/thumbs/yellow-raincoat.png","assets/thumbs/hair-side-braided-chignon.png":"assets/thumbs/hair-side-braided-chignon.png","assets/thumbs/cloud-ball-dress.png":"assets/thumbs/cloud-ball-dress.png","assets/thumbs/item-sharing-basket.png":"assets/thumbs/item-sharing-basket.png","assets/thumbs/item-hat.png":"assets/thumbs/item-hat.png","assets/thumbs/item-clip.png":"assets/thumbs/item-clip.png","assets/thumbs/item-mataan-bamboo-droplet-clip.png":"assets/thumbs/item-mataan-bamboo-droplet-clip.png","assets/thumbs/item-cat-ear-band.png":"assets/thumbs/item-cat-ear-band.png","assets/thumbs/hair-mataan-half-up.png":"assets/thumbs/hair-mataan-half-up.png","assets/thumbs/item-tamsui-iron-egg-ornament.png":"assets/thumbs/item-tamsui-iron-egg-ornament.png","assets/thumbs/item-sky-blue-wide-brim-hat.png":"assets/thumbs/item-sky-blue-wide-brim-hat.png","assets/thumbs/item-anping-arch-clip.png":"assets/thumbs/item-anping-arch-clip.png","assets/thumbs/item-cat-puppet-tabby.png":"assets/thumbs/item-cat-puppet-tabby.png","assets/thumbs/item-raindrop-tiara.png":"assets/thumbs/item-raindrop-tiara.png","assets/thumbs/butter-star-mage.png":"assets/thumbs/butter-star-mage.png","assets/thumbs/air-explorer.png":"assets/thumbs/air-explorer.png","assets/thumbs/item-white-night-wide-brim-hat.png":"assets/thumbs/item-white-night-wide-brim-hat.png","assets/thumbs/geometry-workwear.png":"assets/thumbs/geometry-workwear.png","assets/thumbs/white-night-star-mage.png":"assets/thumbs/white-night-star-mage.png","assets/thumbs/mint-star-mage.png":"assets/thumbs/mint-star-mage.png","assets/thumbs/item-spring-floral-spray.png":"assets/thumbs/item-spring-floral-spray.png","assets/thumbs/fox-story-cloak.png":"assets/thumbs/fox-story-cloak.png","assets/thumbs/item-cat-puppet-tuxedo.png":"assets/thumbs/item-cat-puppet-tuxedo.png","assets/thumbs/item-rain-cloud-hat.png":"assets/thumbs/item-rain-cloud-hat.png","assets/thumbs/sky-blue-floral-mage.png":"assets/thumbs/sky-blue-floral-mage.png","assets/thumbs/tamsui-golden-waves.png":"assets/thumbs/tamsui-golden-waves.png","assets/thumbs/cat-imitation.png":"assets/thumbs/cat-imitation.png","assets/thumbs/hair-silver.png":"assets/thumbs/hair-silver.png","assets/thumbs/spring-petal-dress.png":"assets/thumbs/spring-petal-dress.png","assets/thumbs/pearl-circle-explorer.png":"assets/thumbs/pearl-circle-explorer.png","assets/thumbs/item-spring-dewdrop-lantern.png":"assets/thumbs/item-spring-dewdrop-lantern.png","assets/thumbs/hair-anping-low-ponytail.png":"assets/thumbs/hair-anping-low-ponytail.png","assets/thumbs/default.png":"assets/thumbs/default.png","assets/thumbs/item-pinwheel.png":"assets/thumbs/item-pinwheel.png","assets/thumbs/hair-long.png":"assets/thumbs/hair-long.png","assets/thumbs/item-flower.png":"assets/thumbs/item-flower.png","assets/thumbs/item-tamsui-lotus-basket.png":"assets/thumbs/item-tamsui-lotus-basket.png","assets/thumbs/red.png":"assets/thumbs/red.png","assets/thumbs/hair-bun.png":"assets/thumbs/hair-bun.png","assets/character/layout.json":{"canvas":{"width":390,"height":793,"coordinateOrigin":"top-left"},"layerOrder":["hairBack","outfit","expression","hairFront","sleeveOverlay","headAccessory","handheldAccessory","handOverlay"],"defaultSelection":{"outfit":"default","expression":"smile","hairstyle":"long","accessory":"flower"},"expressionFiles":{"smile":"expressions/smile.png","happy":"expressions/happy.png","surprised":"expressions/surprised.png","thinking":"expressions/thinking.png","wink":"expressions/wink.png","worried":"expressions/worried.png"},"outfitFiles":{"blue":"outfits/blue.png","default":"outfits/default.png","fraction-dessert":"outfits/fraction-dessert.png","geometry-workwear":"outfits/geometry-workwear.png","mixing-atelier":"outfits/mixing-atelier.png","pearl-circle-explorer":"outfits/pearl-circle-explorer.png","red":"outfits/red.png","sage":"outfits/sage.png","yellow-bird":"outfits/yellow-bird.png","cloud-ball-dress":"fitted/cloud-ball-dress.png","yellow-raincoat":"fitted/yellow-raincoat.png","air-explorer":"fitted/air-explorer.png","sky-blue-floral-mage":"fitted/sky-blue-floral-mage.png","white-night-star-mage":"fitted/white-night-star-mage.png","mint-star-mage":"fitted/mint-star-mage.png","berry-star-mage":"fitted/berry-star-mage.png","butter-star-mage":"fitted/butter-star-mage.png","tamsui-golden-waves":"chinese/tamsui/outfits/tamsui-golden-waves.png","anping-explorer":"chinese/anping/outfits/anping-explorer.png","mataan-wetland-explorer":"chinese/mataan/outfits/mataan-wetland-explorer.png","fox-story-cloak":"chinese/fox/outfits/fox-story-cloak.png","spring-petal-dress":"fitted/spring-petal-dress.png","cat-imitation":"chinese/cat/outfits/cat-imitation.png"},"hairstyles":{"long":{"front":"hairstyles/long.png","back":null},"braids":{"front":"hairstyles/braids.png","back":null},"ponytail":{"front":"hairstyles/ponytail.png","back":null},"bun":{"front":"hairstyles/bun.png","back":null},"pink":{"front":"hairstyles/pink-front.png","back":"hairstyles/pink-back.png"},"silver":{"front":"hairstyles/silver-front.png","back":"hairstyles/silver-back.png"},"gray":{"front":"hairstyles/gray-front.png","back":null},"double-buns":{"front":"hairstyles/double-buns.png","back":null},"anping-low-ponytail":{"front":"nature/hairstyles/anping-low-ponytail.png"},"side-braided-chignon":{"front":"nature/hairstyles/side-braided-chignon.png"},"tamsui-loops":{"front":"chinese/tamsui/hairstyles/tamsui-loops-front.png","back":"chinese/tamsui/hairstyles/tamsui-loops-back.png"},"mataan-half-up":{"front":"chinese/mataan/hairstyles/mataan-half-up-front.png","back":"chinese/mataan/hairstyles/mataan-half-up-back.png"},"spring-low-chignon":{"front":"fitted/spring-low-chignon-face-fit.png","unfittedFront":"chinese/spring/hairstyles/spring-low-chignon.png"},"cat-bob":{"front":"chinese/cat/hairstyles/cat-bob-front.png","back":"chinese/cat/hairstyles/cat-bob-back.png"}},"sleeveOverlaysByOutfitAndHairstyle":{"default":{"long":"overlays/default-long-sleeves.png"},"geometry-workwear":{"long":"overlays/geometry-workwear-long-sleeves.png"},"sage":{"long":"overlays/sage-long-sleeves.png"},"red":{"long":"overlays/red-long-sleeves.png"},"blue":{"long":"overlays/blue-long-sleeves.png"},"fraction-dessert":{"long":"overlays/fraction-dessert-long-sleeves.png"}},"accessories":{"flower":{"kind":"head","file":"accessories/flower.png","positionsByHairstyle":{"long":{"x":222,"y":71},"braids":{"x":221,"y":71},"ponytail":{"x":219,"y":53},"bun":{"x":220,"y":64}}},"hat":{"kind":"head","file":"accessories/hat.png","positionsByHairstyle":{"long":{"x":173,"y":45},"braids":{"x":173,"y":46},"ponytail":{"x":155,"y":46},"bun":{"x":183,"y":43}}},"clip":{"kind":"head","file":"accessories/clip.png","positionsByHairstyle":{"long":{"x":233,"y":90},"braids":{"x":232,"y":90},"ponytail":{"x":222,"y":85},"bun":{"x":230,"y":88}}},"sakura-beret":{"kind":"head","file":"accessories/sakura-beret.png","positionsByHairstyle":{"long":{"x":195,"y":43}}},"sharing-basket":{"kind":"handheld","file":"accessories/sharing-basket.png","x":0,"y":0,"handOverlaysByOutfit":{"sage":"overlays/sage-basket-hand.png"},"verifiedOutfits":["sage"]}},"outfitOverrides":{"yellow-bird":{"unlock":"all-five-math-challenges","outfit":"outfits/yellow-bird.png","layerOrder":["outfit","expression"],"expressionOffset":{"x":0,"y":11},"expressionAlphaMask":"masks/yellow-bird-expression.png","builtInHoodAndFringe":true,"hideHairstyle":true,"hideHeadAccessory":true,"hideHandheldAccessory":true,"fittedExpression":"fitted/yellow-bird-smile.png"},"fox-story-cloak":{"outfit":"chinese/fox/outfits/fox-story-cloak.png","expressionOffset":{"x":-3,"y":13},"expressionAlphaMask":"chinese/fox/masks/fox-story-expression.png","hideHandheldAccessory":true}},"roomFootShadow":{"file":"dressing-room/foot-shadow.png","x":0,"y":0,"canvasWidth":1536,"canvasHeight":1024},"rewardSources":{"幾何建築工坊":{"題目挑戰":["outfits/geometry-workwear.png"],"已確認頭飾":["accessories/hat.png","accessories/clip.png"],"頭飾解鎖方式":"待確認個別歸屬"},"公平分享屋":{"學習模式":["accessories/sharing-basket.png"],"題目挑戰":["outfits/sage.png"],"積分兌換":["outfits/red.png","outfits/blue.png"]},"魔法調配所":{"學習模式":["outfits/mixing-atelier.png"],"題目挑戰":["hairstyles/pink-front.png","hairstyles/pink-back.png"],"積分兌換":["hairstyles/silver-front.png","hairstyles/silver-back.png","hairstyles/gray-front.png"]},"分數甜點坊":{"學習模式":["accessories/sakura-beret.png"],"題目挑戰":["outfits/fraction-dessert.png"]},"圓形探索樂園":{"學習模式":["hairstyles/double-buns.png"],"題目挑戰":["outfits/pearl-circle-explorer.png"]},"數學五關全通關":{"全通關獎勵":["outfits/yellow-bird.png"]}},"naturalAccessories":{"pinwheel":{"file":"nature/accessories/pinwheel.png","hair":"anping-low-ponytail","outfit":null,"placement":"front","pose":null,"overlay":null},"coral-cloud-bag":{"file":"nature/accessories/coral-cloud-bag.png","hair":null,"outfit":"air-explorer","placement":"underHair","pose":null,"overlay":null},"rain-cloud-hat":{"file":"nature/accessories/rain-cloud-hat.png","hair":"anping-low-ponytail","outfit":null,"placement":"front","pose":null,"overlay":null},"raindrop-tiara":{"file":"nature/accessories/raindrop-tiara.png","hair":"side-braided-chignon","outfit":null,"placement":"front","pose":null,"overlay":null},"star-pearl-pins":{"file":"nature/accessories/star-pearl-pins.png","hair":"side-braided-chignon","outfit":null,"placement":"front","pose":null,"overlay":null},"sky-blue-wide-brim-hat":{"file":"nature/accessories/sky-blue-wide-brim-hat.png","hair":"anping-low-ponytail","outfit":null,"placement":"front","pose":null,"overlay":null},"white-night-wide-brim-hat":{"file":"nature/accessories/white-night-wide-brim-hat.png","hair":"anping-low-ponytail","outfit":null,"placement":"front","pose":null,"overlay":null},"white-night-blue-flame-staff":{"file":"nature/accessories/white-night-blue-flame-staff.png","hair":null,"outfit":"white-night-star-mage","placement":"held","pose":"fitted/white-night-staff-pose.png","overlay":"nature/overlays/white-night-staff-fingers.png","openHandFit":{"side":"right","anchor":[278.0,390],"angle":0,"scale":0.77},"crossOutfitGrip":{"blue":"fitted/grip-blue-right.png","default":"fitted/grip-default-right.png","fraction-dessert":"fitted/grip-fraction-dessert-right.png","geometry-workwear":"fitted/grip-geometry-workwear-right.png","mixing-atelier":"fitted/grip-mixing-atelier-right.png","pearl-circle-explorer":"fitted/grip-pearl-circle-explorer-right.png","red":"fitted/grip-red-right.png","sage":"fitted/grip-sage-right.png","cloud-ball-dress":"fitted/grip-cloud-ball-dress-right.png","yellow-raincoat":"fitted/grip-yellow-raincoat-right.png","air-explorer":"fitted/grip-air-explorer-right.png","sky-blue-floral-mage":"fitted/grip-sky-blue-floral-mage-right.png","white-night-star-mage":"fitted/grip-white-night-star-mage-right.png","mint-star-mage":"fitted/grip-mint-star-mage-right.png","berry-star-mage":"fitted/grip-berry-star-mage-right.png","butter-star-mage":"fitted/grip-butter-star-mage-right.png","tamsui-golden-waves":"fitted/grip-tamsui-golden-waves-right.png","anping-explorer":"fitted/grip-anping-explorer-right.png","mataan-wetland-explorer":"fitted/grip-mataan-wetland-explorer-right.png","fox-story-cloak":"fitted/grip-fox-story-cloak-right.png","spring-petal-dress":"fitted/grip-spring-petal-dress-right.png","cat-imitation":"fitted/grip-cat-imitation-right.png"}},"tamsui-iron-egg-ornament":{"file":"chinese/tamsui/accessories/tamsui-iron-egg-ornament.png","hair":"tamsui-loops","outfit":null,"placement":"front","x":237,"y":71,"pose":null,"overlay":null},"tamsui-lotus-basket":{"file":"chinese/tamsui/accessories/tamsui-lotus-basket.png","hair":null,"outfit":"tamsui-golden-waves","placement":"held","x":0,"y":382,"pose":null,"overlay":"chinese/tamsui/overlays/tamsui-lotus-basket-grip.png","openHandFit":{"side":"left","anchor":[50.0,6],"angle":0},"crossOutfitGrip":{"blue":"fitted/grip-blue-left.png","default":"fitted/grip-default-left.png","fraction-dessert":"fitted/grip-fraction-dessert-left.png","geometry-workwear":"fitted/grip-geometry-workwear-left.png","mixing-atelier":"fitted/grip-mixing-atelier-left.png","pearl-circle-explorer":"fitted/grip-pearl-circle-explorer-left.png","red":"fitted/grip-red-left.png","sage":"fitted/grip-sage-left.png","cloud-ball-dress":"fitted/grip-cloud-ball-dress-left.png","yellow-raincoat":"fitted/grip-yellow-raincoat-left.png","air-explorer":"fitted/grip-air-explorer-left.png","sky-blue-floral-mage":"fitted/grip-sky-blue-floral-mage-left.png","white-night-star-mage":"fitted/grip-white-night-star-mage-left.png","mint-star-mage":"fitted/grip-mint-star-mage-left.png","berry-star-mage":"fitted/grip-berry-star-mage-left.png","butter-star-mage":"fitted/grip-butter-star-mage-left.png","tamsui-golden-waves":"fitted/grip-tamsui-golden-waves-left.png","anping-explorer":"fitted/grip-anping-explorer-left.png","mataan-wetland-explorer":"fitted/grip-mataan-wetland-explorer-left.png","fox-story-cloak":"fitted/grip-fox-story-cloak-left.png","spring-petal-dress":"fitted/grip-spring-petal-dress-left.png","cat-imitation":"fitted/grip-cat-imitation-left.png"}},"anping-arch-beret":{"file":"chinese/anping/accessories/anping-arch-beret.png","hair":"anping-low-ponytail","outfit":null,"placement":"front","x":141,"y":23,"pose":null,"overlay":null},"anping-laneway-cat":{"file":"chinese/anping/companions/anping-laneway-cat.png","hair":null,"outfit":null,"placement":"companion","x":298,"y":642,"pose":null,"overlay":null},"anping-arch-clip":{"file":"chinese/anping/accessories/anping-arch-clip.png","hair":"anping-low-ponytail","outfit":null,"placement":"front","x":226,"y":108,"pose":null,"overlay":null},"mataan-bamboo-droplet-clip":{"file":"chinese/mataan/accessories/mataan-bamboo-droplet-clip.png","hair":"mataan-half-up","outfit":null,"placement":"front","x":229,"y":98,"pose":null,"overlay":null},"mataan-palakaw-model":{"file":"chinese/mataan/accessories/mataan-palakaw-model.png","hair":null,"outfit":"mataan-wetland-explorer","placement":"held","x":310,"y":400,"pose":null,"overlay":"chinese/mataan/overlays/mataan-model-grip.png","openHandFit":{"side":"right","anchor":[39.5,6],"angle":0},"crossOutfitGrip":{"blue":"fitted/grip-blue-right.png","default":"fitted/grip-default-right.png","fraction-dessert":"fitted/grip-fraction-dessert-right.png","geometry-workwear":"fitted/grip-geometry-workwear-right.png","mixing-atelier":"fitted/grip-mixing-atelier-right.png","pearl-circle-explorer":"fitted/grip-pearl-circle-explorer-right.png","red":"fitted/grip-red-right.png","sage":"fitted/grip-sage-right.png","cloud-ball-dress":"fitted/grip-cloud-ball-dress-right.png","yellow-raincoat":"fitted/grip-yellow-raincoat-right.png","air-explorer":"fitted/grip-air-explorer-right.png","sky-blue-floral-mage":"fitted/grip-sky-blue-floral-mage-right.png","white-night-star-mage":"fitted/grip-white-night-star-mage-right.png","mint-star-mage":"fitted/grip-mint-star-mage-right.png","berry-star-mage":"fitted/grip-berry-star-mage-right.png","butter-star-mage":"fitted/grip-butter-star-mage-right.png","tamsui-golden-waves":"fitted/grip-tamsui-golden-waves-right.png","anping-explorer":"fitted/grip-anping-explorer-right.png","mataan-wetland-explorer":"fitted/grip-mataan-wetland-explorer-right.png","fox-story-cloak":"fitted/grip-fox-story-cloak-right.png","spring-petal-dress":"fitted/grip-spring-petal-dress-right.png","cat-imitation":"fitted/grip-cat-imitation-right.png"}},"fox-story-plush":{"file":"chinese/fox/accessories/fox-story-plush.png","hair":null,"outfit":"fox-story-cloak","placement":"held","x":0,"y":387,"pose":null,"overlay":"chinese/fox/overlays/fox-story-plush-grip.png","openHandFit":{"side":"left","anchor":[47.0,6],"angle":0},"crossOutfitGrip":{"blue":"fitted/grip-blue-left.png","default":"fitted/grip-default-left.png","fraction-dessert":"fitted/grip-fraction-dessert-left.png","geometry-workwear":"fitted/grip-geometry-workwear-left.png","mixing-atelier":"fitted/grip-mixing-atelier-left.png","pearl-circle-explorer":"fitted/grip-pearl-circle-explorer-left.png","red":"fitted/grip-red-left.png","sage":"fitted/grip-sage-left.png","cloud-ball-dress":"fitted/grip-cloud-ball-dress-left.png","yellow-raincoat":"fitted/grip-yellow-raincoat-left.png","air-explorer":"fitted/grip-air-explorer-left.png","sky-blue-floral-mage":"fitted/grip-sky-blue-floral-mage-left.png","white-night-star-mage":"fitted/grip-white-night-star-mage-left.png","mint-star-mage":"fitted/grip-mint-star-mage-left.png","berry-star-mage":"fitted/grip-berry-star-mage-left.png","butter-star-mage":"fitted/grip-butter-star-mage-left.png","tamsui-golden-waves":"fitted/grip-tamsui-golden-waves-left.png","anping-explorer":"fitted/grip-anping-explorer-left.png","mataan-wetland-explorer":"fitted/grip-mataan-wetland-explorer-left.png","fox-story-cloak":"fitted/grip-fox-story-cloak-left.png","spring-petal-dress":"fitted/grip-spring-petal-dress-left.png","cat-imitation":"fitted/grip-cat-imitation-left.png"}},"spring-floral-spray":{"file":"chinese/spring/accessories/spring-floral-spray.png","hair":"spring-low-chignon","outfit":null,"placement":"front","x":213,"y":60,"pose":null,"overlay":null},"spring-dewdrop-lantern":{"file":"chinese/spring/accessories/spring-dewdrop-lantern.png","hair":null,"outfit":"spring-petal-dress","placement":"held","x":19,"y":386,"pose":null,"overlay":"chinese/spring/overlays/spring-lantern-grip.png","openHandFit":{"side":"left","anchor":[30.0,6],"angle":0},"crossOutfitGrip":{"blue":"fitted/grip-blue-left.png","default":"fitted/grip-default-left.png","fraction-dessert":"fitted/grip-fraction-dessert-left.png","geometry-workwear":"fitted/grip-geometry-workwear-left.png","mixing-atelier":"fitted/grip-mixing-atelier-left.png","pearl-circle-explorer":"fitted/grip-pearl-circle-explorer-left.png","red":"fitted/grip-red-left.png","sage":"fitted/grip-sage-left.png","cloud-ball-dress":"fitted/grip-cloud-ball-dress-left.png","yellow-raincoat":"fitted/grip-yellow-raincoat-left.png","air-explorer":"fitted/grip-air-explorer-left.png","sky-blue-floral-mage":"fitted/grip-sky-blue-floral-mage-left.png","white-night-star-mage":"fitted/grip-white-night-star-mage-left.png","mint-star-mage":"fitted/grip-mint-star-mage-left.png","berry-star-mage":"fitted/grip-berry-star-mage-left.png","butter-star-mage":"fitted/grip-butter-star-mage-left.png","tamsui-golden-waves":"fitted/grip-tamsui-golden-waves-left.png","anping-explorer":"fitted/grip-anping-explorer-left.png","mataan-wetland-explorer":"fitted/grip-mataan-wetland-explorer-left.png","fox-story-cloak":"fitted/grip-fox-story-cloak-left.png","spring-petal-dress":"fitted/grip-spring-petal-dress-left.png","cat-imitation":"fitted/grip-cat-imitation-left.png"}},"cat-ear-band":{"file":"chinese/cat/accessories/cat-ear-band.png","hair":"cat-bob","outfit":null,"placement":"front","x":126,"y":25,"pose":null,"overlay":null},"cat-puppet-ginger":{"file":"chinese/cat/accessories/cat-puppet-ginger.png","hair":null,"outfit":"cat-imitation","placement":"held","x":44,"y":164,"pose":"chinese/cat/poses/cat-imitation-raised-hand.png","overlay":null,"openHandFit":{"side":"left","anchor":[32.0,94],"angle":-32}},"cat-puppet-tabby":{"file":"chinese/cat/accessories/cat-puppet-tabby.png","hair":null,"outfit":"cat-imitation","placement":"held","x":44,"y":168,"pose":"chinese/cat/poses/cat-imitation-raised-hand.png","overlay":null,"openHandFit":{"side":"left","anchor":[32.0,90],"angle":-32}},"cat-puppet-tuxedo":{"file":"chinese/cat/accessories/cat-puppet-tuxedo.png","hair":null,"outfit":"cat-imitation","placement":"held","x":40,"y":165,"pose":"chinese/cat/poses/cat-imitation-raised-hand.png","overlay":null,"openHandFit":{"side":"left","anchor":[36.0,93],"angle":-32}}},"chineseCatalog":{"outfit":[["tamsui-golden-waves","金浪小船洋裝","reward"],["anping-explorer","紅磚探訪套裝","reward"],["mataan-wetland-explorer","濕地探訪套裝","reward"],["fox-story-cloak","狐狸斗篷","preview"],["spring-petal-dress","春日花瓣洋裝","reward"],["cat-imitation","模仿貓洋裝","reward"]],"hair":[["tamsui-loops","墨黑雙鬟髻","reward"],["anping-low-ponytail","低側馬尾","reward"],["mataan-half-up","深栗色半束髮","reward"],["spring-low-chignon","春日歐式低盤髮","reward"],["cat-bob","棕色短髮","reward"]],"accessory":[["tamsui-iron-egg-ornament","鐵蛋髮飾","reward"],["tamsui-lotus-basket","朱漆蓮花提籃","reward"],["anping-arch-beret","燕麥貝雷帽","reward"],["anping-laneway-cat","巷仔 niau","reward"],["anping-arch-clip","拱窗髮夾","preview"],["mataan-bamboo-droplet-clip","竹葉水滴髮夾","reward"],["mataan-palakaw-model","巴拉告魚屋模型","reward"],["fox-story-plush","狐狸玩偶","preview"],["spring-floral-spray","春日花簇髮飾","reward"],["spring-dewdrop-lantern","露珠提燈","reward"],["cat-ear-band","貓耳髮箍","reward"],["cat-puppet-ginger","奶油橘貓手偶","shop"],["cat-puppet-tabby","霧藍虎斑手偶","reward"],["cat-puppet-tuxedo","黑白燕尾貓手偶","shop"]]},"originalFittingFiles":{"default":"outfits/default.png","yellow-raincoat":"nature/outfits/yellow-raincoat.png","berry-star-mage":"nature/outfits/berry-star-mage.png","spring-petal-dress":"chinese/spring/outfits/spring-petal-dress.png","cloud-ball-dress":"nature/outfits/cloud-ball-dress.png","sky-blue-floral-mage":"nature/outfits/sky-blue-floral-mage.png","air-explorer":"nature/outfits/air-explorer.png","butter-star-mage":"nature/outfits/butter-star-mage.png","mint-star-mage":"nature/outfits/mint-star-mage.png","white-night-star-mage":"nature/outfits/white-night-star-mage.png","white-night-staff-pose":"nature/poses/white-night-staff.png"},"longHairBehindClothes":{"front":"fitted/long-hair-front.png","back":"hairstyles/long.png"},"hairCrownY":{"long":54,"braids":54,"ponytail":35,"bun":19,"pink":50,"silver":48,"gray":50,"double-buns":43,"anping-low-ponytail":46,"side-braided-chignon":45,"tamsui-loops":38,"mataan-half-up":25,"spring-low-chignon":50,"cat-bob":43},"handsByOutfit":{"blue":{"left":[46,384],"right":[342,384]},"default":{"left":[47,390],"right":[342,392]},"fraction-dessert":{"left":[48,391],"right":[342,391]},"geometry-workwear":{"left":[47,394],"right":[341,394]},"mixing-atelier":{"left":[44,392],"right":[346,393]},"pearl-circle-explorer":{"left":[97,354],"right":[292,356]},"red":{"left":[46,384],"right":[342,385]},"sage":{"left":[46,384],"right":[342,385]},"cloud-ball-dress":{"left":[24,462],"right":[366,454]},"yellow-raincoat":{"left":[60,394],"right":[330,395]},"air-explorer":{"left":[40,409],"right":[347,410]},"sky-blue-floral-mage":{"left":[49,420],"right":[334,421]},"white-night-star-mage":{"left":[41,446],"right":[350,445]},"mint-star-mage":{"left":[48,415],"right":[341,416]},"berry-star-mage":{"left":[48,415],"right":[337,416]},"butter-star-mage":{"left":[53,415],"right":[343,416]},"tamsui-golden-waves":{"left":[50,387],"right":[341,404]},"anping-explorer":{"left":[44,398],"right":[344,401]},"mataan-wetland-explorer":{"left":[46,393],"right":[347,396]},"fox-story-cloak":{"left":[47,388],"right":[341,397]},"spring-petal-dress":{"left":[43,373],"right":[344,391]},"cat-imitation":{"left":[45,389],"right":[344,389]}}},"assets/scene/layout.json":{"canvas":{"width":1536,"height":1024},"layers":[{"file":"scene/room.png","x":0,"y":0,"width":1536,"height":1024},{"file":"scene/mirror-shadow.png","x":624,"y":764,"width":326,"height":85},{"file":"scene/mirror.png","x":629,"y":167,"width":315,"height":641},{"file":"scene/wardrobe-shadow.png","x":926,"y":850,"width":610,"height":101},{"file":"scene/wardrobe.png","x":945,"y":32,"width":582,"height":870},{"file":"ui/title.png","x":1158,"y":103,"width":155,"height":41},{"file":"ui/tabs/all.png","x":1003,"y":181,"width":151,"height":46},{"file":"ui/tabs/subject-rewards.png","x":1160,"y":181,"width":151,"height":46},{"file":"ui/tabs/star-shop.png","x":1317,"y":181,"width":151,"height":46},{"file":"ui/cards/star-beginning.png","x":1003,"y":241,"width":151,"height":254}]},"assets/character/accessories/hat.png":"assets/character/accessories/hat.png","assets/character/accessories/sakura-beret.png":"assets/character/accessories/sakura-beret.png","assets/character/accessories/clip.png":"assets/character/accessories/clip.png","assets/character/accessories/flower.png":"assets/character/accessories/flower.png","assets/character/accessories/sharing-basket.png":"assets/character/accessories/sharing-basket.png","assets/character/overlays/fraction-dessert-long-sleeves.png":"assets/character/overlays/fraction-dessert-long-sleeves.png","assets/character/overlays/blue-long-sleeves.png":"assets/character/overlays/blue-long-sleeves.png","assets/character/overlays/sage-basket-hand.png":"assets/character/overlays/sage-basket-hand.png","assets/character/overlays/sage-long-sleeves.png":"assets/character/overlays/sage-long-sleeves.png","assets/character/overlays/red-long-sleeves.png":"assets/character/overlays/red-long-sleeves.png","assets/character/overlays/geometry-workwear-long-sleeves.png":"assets/character/overlays/geometry-workwear-long-sleeves.png","assets/character/overlays/default-long-sleeves.png":"assets/character/overlays/default-long-sleeves.png","assets/character/fitted/grip-anping-explorer-left.png":"assets/character/fitted/grip-anping-explorer-left.png","assets/character/fitted/grip-cloud-ball-dress-right.png":"assets/character/fitted/grip-cloud-ball-dress-right.png","assets/character/fitted/grip-geometry-workwear-right.png":"assets/character/fitted/grip-geometry-workwear-right.png","assets/character/fitted/grip-sky-blue-floral-mage-left.png":"assets/character/fitted/grip-sky-blue-floral-mage-left.png","assets/character/fitted/grip-blue-right.png":"assets/character/fitted/grip-blue-right.png","assets/character/fitted/berry-star-mage.png":"assets/character/fitted/berry-star-mage.png","assets/character/fitted/grip-butter-star-mage-right.png":"assets/character/fitted/grip-butter-star-mage-right.png","assets/character/fitted/grip-mixing-atelier-right.png":"assets/character/fitted/grip-mixing-atelier-right.png","assets/character/fitted/grip-berry-star-mage-right.png":"assets/character/fitted/grip-berry-star-mage-right.png","assets/character/fitted/grip-spring-petal-dress-right.png":"assets/character/fitted/grip-spring-petal-dress-right.png","assets/character/fitted/grip-fox-story-cloak-right.png":"assets/character/fitted/grip-fox-story-cloak-right.png","assets/character/fitted/grip-cloud-ball-dress-left.png":"assets/character/fitted/grip-cloud-ball-dress-left.png","assets/character/fitted/grip-sage-left.png":"assets/character/fitted/grip-sage-left.png","assets/character/fitted/grip-pearl-circle-explorer-right.png":"assets/character/fitted/grip-pearl-circle-explorer-right.png","assets/character/fitted/grip-yellow-raincoat-right.png":"assets/character/fitted/grip-yellow-raincoat-right.png","assets/character/fitted/white-night-staff-pose.png":"assets/character/fitted/white-night-staff-pose.png","assets/character/fitted/grip-mataan-wetland-explorer-left.png":"assets/character/fitted/grip-mataan-wetland-explorer-left.png","assets/character/fitted/grip-fraction-dessert-left.png":"assets/character/fitted/grip-fraction-dessert-left.png","assets/character/fitted/yellow-raincoat.png":"assets/character/fitted/yellow-raincoat.png","assets/character/fitted/cloud-ball-dress.png":"assets/character/fitted/cloud-ball-dress.png","assets/character/fitted/grip-fox-story-cloak-left.png":"assets/character/fitted/grip-fox-story-cloak-left.png","assets/character/fitted/grip-fraction-dessert-right.png":"assets/character/fitted/grip-fraction-dessert-right.png","assets/character/fitted/grip-mint-star-mage-left.png":"assets/character/fitted/grip-mint-star-mage-left.png","assets/character/fitted/grip-mixing-atelier-left.png":"assets/character/fitted/grip-mixing-atelier-left.png","assets/character/fitted/grip-yellow-raincoat-left.png":"assets/character/fitted/grip-yellow-raincoat-left.png","assets/character/fitted/butter-star-mage.png":"assets/character/fitted/butter-star-mage.png","assets/character/fitted/long-hair-front.png":"assets/character/fitted/long-hair-front.png","assets/character/fitted/grip-default-left.png":"assets/character/fitted/grip-default-left.png","assets/character/fitted/grip-anping-explorer-right.png":"assets/character/fitted/grip-anping-explorer-right.png","assets/character/fitted/air-explorer.png":"assets/character/fitted/air-explorer.png","assets/character/fitted/grip-berry-star-mage-left.png":"assets/character/fitted/grip-berry-star-mage-left.png","assets/character/fitted/grip-mataan-wetland-explorer-right.png":"assets/character/fitted/grip-mataan-wetland-explorer-right.png","assets/character/fitted/grip-sage-right.png":"assets/character/fitted/grip-sage-right.png","assets/character/fitted/white-night-star-mage.png":"assets/character/fitted/white-night-star-mage.png","assets/character/fitted/grip-air-explorer-left.png":"assets/character/fitted/grip-air-explorer-left.png","assets/character/fitted/grip-spring-petal-dress-left.png":"assets/character/fitted/grip-spring-petal-dress-left.png","assets/character/fitted/grip-tamsui-golden-waves-right.png":"assets/character/fitted/grip-tamsui-golden-waves-right.png","assets/character/fitted/mint-star-mage.png":"assets/character/fitted/mint-star-mage.png","assets/character/fitted/grip-pearl-circle-explorer-left.png":"assets/character/fitted/grip-pearl-circle-explorer-left.png","assets/character/fitted/grip-butter-star-mage-left.png":"assets/character/fitted/grip-butter-star-mage-left.png","assets/character/fitted/grip-red-right.png":"assets/character/fitted/grip-red-right.png","assets/character/fitted/grip-tamsui-golden-waves-left.png":"assets/character/fitted/grip-tamsui-golden-waves-left.png","assets/character/fitted/grip-air-explorer-right.png":"assets/character/fitted/grip-air-explorer-right.png","assets/character/fitted/grip-geometry-workwear-left.png":"assets/character/fitted/grip-geometry-workwear-left.png","assets/character/fitted/sky-blue-floral-mage.png":"assets/character/fitted/sky-blue-floral-mage.png","assets/character/fitted/grip-mint-star-mage-right.png":"assets/character/fitted/grip-mint-star-mage-right.png","assets/character/fitted/grip-white-night-star-mage-left.png":"assets/character/fitted/grip-white-night-star-mage-left.png","assets/character/fitted/grip-white-night-star-mage-right.png":"assets/character/fitted/grip-white-night-star-mage-right.png","assets/character/fitted/grip-blue-left.png":"assets/character/fitted/grip-blue-left.png","assets/character/fitted/grip-sky-blue-floral-mage-right.png":"assets/character/fitted/grip-sky-blue-floral-mage-right.png","assets/character/fitted/spring-petal-dress.png":"assets/character/fitted/spring-petal-dress.png","assets/character/fitted/grip-cat-imitation-left.png":"assets/character/fitted/grip-cat-imitation-left.png","assets/character/fitted/yellow-bird-smile.png":"assets/character/fitted/yellow-bird-smile.png","assets/character/fitted/grip-red-left.png":"assets/character/fitted/grip-red-left.png","assets/character/fitted/grip-cat-imitation-right.png":"assets/character/fitted/grip-cat-imitation-right.png","assets/character/fitted/grip-default-right.png":"assets/character/fitted/grip-default-right.png","assets/character/fitted/spring-low-chignon-face-fit.png":"assets/character/fitted/spring-low-chignon-face-fit.png","assets/character/outfits/fraction-dessert.png":"assets/character/outfits/fraction-dessert.png","assets/character/outfits/mixing-atelier.png":"assets/character/outfits/mixing-atelier.png","assets/character/outfits/yellow-bird.png":"assets/character/outfits/yellow-bird.png","assets/character/outfits/blue.png":"assets/character/outfits/blue.png","assets/character/outfits/sage.png":"assets/character/outfits/sage.png","assets/character/outfits/geometry-workwear.png":"assets/character/outfits/geometry-workwear.png","assets/character/outfits/pearl-circle-explorer.png":"assets/character/outfits/pearl-circle-explorer.png","assets/character/outfits/default.png":"assets/character/outfits/default.png","assets/character/outfits/red.png":"assets/character/outfits/red.png","assets/character/hairstyles/double-buns.png":"assets/character/hairstyles/double-buns.png","assets/character/hairstyles/bun.png":"assets/character/hairstyles/bun.png","assets/character/hairstyles/pink-back.png":"assets/character/hairstyles/pink-back.png","assets/character/hairstyles/silver-front.png":"assets/character/hairstyles/silver-front.png","assets/character/hairstyles/gray-front.png":"assets/character/hairstyles/gray-front.png","assets/character/hairstyles/pink-front.png":"assets/character/hairstyles/pink-front.png","assets/character/hairstyles/braids.png":"assets/character/hairstyles/braids.png","assets/character/hairstyles/silver-back.png":"assets/character/hairstyles/silver-back.png","assets/character/hairstyles/ponytail.png":"assets/character/hairstyles/ponytail.png","assets/character/hairstyles/long.png":"assets/character/hairstyles/long.png","assets/character/expressions/happy.png":"assets/character/expressions/happy.png","assets/character/expressions/surprised.png":"assets/character/expressions/surprised.png","assets/character/expressions/thinking.png":"assets/character/expressions/thinking.png","assets/character/expressions/wink.png":"assets/character/expressions/wink.png","assets/character/expressions/worried.png":"assets/character/expressions/worried.png","assets/character/expressions/smile.png":"assets/character/expressions/smile.png","assets/character/dressing-room/foot-shadow.png":"assets/character/dressing-room/foot-shadow.png","assets/character/masks/yellow-bird-expression.png":"assets/character/masks/yellow-bird-expression.png","assets/character/nature/poses/white-night-staff.png":"assets/character/nature/poses/white-night-staff.png","assets/character/nature/accessories/white-night-wide-brim-hat.png":"assets/character/nature/accessories/white-night-wide-brim-hat.png","assets/character/nature/accessories/coral-cloud-bag.png":"assets/character/nature/accessories/coral-cloud-bag.png","assets/character/nature/accessories/pinwheel.png":"assets/character/nature/accessories/pinwheel.png","assets/character/nature/accessories/raindrop-tiara.png":"assets/character/nature/accessories/raindrop-tiara.png","assets/character/nature/accessories/sky-blue-wide-brim-hat.png":"assets/character/nature/accessories/sky-blue-wide-brim-hat.png","assets/character/nature/accessories/star-pearl-pins.png":"assets/character/nature/accessories/star-pearl-pins.png","assets/character/nature/accessories/white-night-blue-flame-staff.png":"assets/character/nature/accessories/white-night-blue-flame-staff.png","assets/character/nature/accessories/rain-cloud-hat.png":"assets/character/nature/accessories/rain-cloud-hat.png","assets/character/nature/overlays/white-night-staff-fingers.png":"assets/character/nature/overlays/white-night-staff-fingers.png","assets/character/nature/outfits/berry-star-mage.png":"assets/character/nature/outfits/berry-star-mage.png","assets/character/nature/outfits/yellow-raincoat.png":"assets/character/nature/outfits/yellow-raincoat.png","assets/character/nature/outfits/cloud-ball-dress.png":"assets/character/nature/outfits/cloud-ball-dress.png","assets/character/nature/outfits/butter-star-mage.png":"assets/character/nature/outfits/butter-star-mage.png","assets/character/nature/outfits/air-explorer.png":"assets/character/nature/outfits/air-explorer.png","assets/character/nature/outfits/white-night-star-mage.png":"assets/character/nature/outfits/white-night-star-mage.png","assets/character/nature/outfits/mint-star-mage.png":"assets/character/nature/outfits/mint-star-mage.png","assets/character/nature/outfits/sky-blue-floral-mage.png":"assets/character/nature/outfits/sky-blue-floral-mage.png","assets/character/nature/hairstyles/side-braided-chignon.png":"assets/character/nature/hairstyles/side-braided-chignon.png","assets/character/nature/hairstyles/anping-low-ponytail.png":"assets/character/nature/hairstyles/anping-low-ponytail.png","assets/character/chinese/cat/poses/cat-imitation-raised-hand.png":"assets/character/chinese/cat/poses/cat-imitation-raised-hand.png","assets/character/chinese/cat/accessories/cat-puppet-ginger.png":"assets/character/chinese/cat/accessories/cat-puppet-ginger.png","assets/character/chinese/cat/accessories/cat-ear-band.png":"assets/character/chinese/cat/accessories/cat-ear-band.png","assets/character/chinese/cat/accessories/cat-puppet-tuxedo.png":"assets/character/chinese/cat/accessories/cat-puppet-tuxedo.png","assets/character/chinese/cat/accessories/cat-puppet-tabby.png":"assets/character/chinese/cat/accessories/cat-puppet-tabby.png","assets/character/chinese/cat/outfits/cat-imitation.png":"assets/character/chinese/cat/outfits/cat-imitation.png","assets/character/chinese/cat/hairstyles/cat-bob-front.png":"assets/character/chinese/cat/hairstyles/cat-bob-front.png","assets/character/chinese/cat/hairstyles/cat-bob-back.png":"assets/character/chinese/cat/hairstyles/cat-bob-back.png","assets/character/chinese/fox/accessories/fox-story-plush.png":"assets/character/chinese/fox/accessories/fox-story-plush.png","assets/character/chinese/fox/overlays/fox-story-plush-grip.png":"assets/character/chinese/fox/overlays/fox-story-plush-grip.png","assets/character/chinese/fox/outfits/fox-story-cloak.png":"assets/character/chinese/fox/outfits/fox-story-cloak.png","assets/character/chinese/fox/masks/fox-story-expression.png":"assets/character/chinese/fox/masks/fox-story-expression.png","assets/character/chinese/mataan/accessories/mataan-bamboo-droplet-clip.png":"assets/character/chinese/mataan/accessories/mataan-bamboo-droplet-clip.png","assets/character/chinese/mataan/accessories/mataan-palakaw-model.png":"assets/character/chinese/mataan/accessories/mataan-palakaw-model.png","assets/character/chinese/mataan/overlays/mataan-model-grip.png":"assets/character/chinese/mataan/overlays/mataan-model-grip.png","assets/character/chinese/mataan/outfits/mataan-wetland-explorer.png":"assets/character/chinese/mataan/outfits/mataan-wetland-explorer.png","assets/character/chinese/mataan/hairstyles/mataan-half-up-front.png":"assets/character/chinese/mataan/hairstyles/mataan-half-up-front.png","assets/character/chinese/mataan/hairstyles/mataan-half-up-back.png":"assets/character/chinese/mataan/hairstyles/mataan-half-up-back.png","assets/character/chinese/anping/accessories/anping-arch-beret.png":"assets/character/chinese/anping/accessories/anping-arch-beret.png","assets/character/chinese/anping/accessories/anping-arch-clip.png":"assets/character/chinese/anping/accessories/anping-arch-clip.png","assets/character/chinese/anping/outfits/anping-explorer.png":"assets/character/chinese/anping/outfits/anping-explorer.png","assets/character/chinese/anping/companions/anping-laneway-cat.png":"assets/character/chinese/anping/companions/anping-laneway-cat.png","assets/character/chinese/tamsui/accessories/tamsui-iron-egg-ornament.png":"assets/character/chinese/tamsui/accessories/tamsui-iron-egg-ornament.png","assets/character/chinese/tamsui/accessories/tamsui-lotus-basket.png":"assets/character/chinese/tamsui/accessories/tamsui-lotus-basket.png","assets/character/chinese/tamsui/overlays/tamsui-lotus-basket-grip.png":"assets/character/chinese/tamsui/overlays/tamsui-lotus-basket-grip.png","assets/character/chinese/tamsui/outfits/tamsui-golden-waves.png":"assets/character/chinese/tamsui/outfits/tamsui-golden-waves.png","assets/character/chinese/tamsui/hairstyles/tamsui-loops-back.png":"assets/character/chinese/tamsui/hairstyles/tamsui-loops-back.png","assets/character/chinese/tamsui/hairstyles/tamsui-loops-front.png":"assets/character/chinese/tamsui/hairstyles/tamsui-loops-front.png","assets/character/chinese/spring/accessories/spring-floral-spray.png":"assets/character/chinese/spring/accessories/spring-floral-spray.png","assets/character/chinese/spring/accessories/spring-dewdrop-lantern.png":"assets/character/chinese/spring/accessories/spring-dewdrop-lantern.png","assets/character/chinese/spring/overlays/spring-lantern-grip.png":"assets/character/chinese/spring/overlays/spring-lantern-grip.png","assets/character/chinese/spring/outfits/spring-petal-dress.png":"assets/character/chinese/spring/outfits/spring-petal-dress.png","assets/character/chinese/spring/hairstyles/spring-low-chignon.png":"assets/character/chinese/spring/hairstyles/spring-low-chignon.png","assets/scene/ui/title.png":"assets/scene/ui/title.png","assets/scene/scene/wardrobe-shadow.png":"assets/scene/scene/wardrobe-shadow.png","assets/scene/scene/room.png":"assets/scene/scene/room.png","assets/scene/scene/mirror.png":"assets/scene/scene/mirror.png","assets/scene/scene/mirror-shadow.png":"assets/scene/scene/mirror-shadow.png","assets/scene/scene/wardrobe.png":"assets/scene/scene/wardrobe.png","assets/scene/ui/tabs/all.png":"assets/scene/ui/tabs/all.png","assets/scene/ui/tabs/subject-rewards.png":"assets/scene/ui/tabs/subject-rewards.png","assets/scene/ui/tabs/star-shop.png":"assets/scene/ui/tabs/star-shop.png","assets/scene/ui/cards/star-beginning.png":"assets/scene/ui/cards/star-beginning.png"};
+const room = document.querySelector('#room');
+const home = document.querySelector('#home');
+const cards = document.querySelector('#cards');
+const status = document.querySelector('#status');
+const canvas = document.querySelector('#scene');
+const context = canvas.getContext('2d');
+const state = {kind:'outfit', filter:'all', outfit:'default', hair:'long', head:'flower', bag:false, natural:[]};
+let layout, scenery, generation = 0;
+const imageCache = new Map();
+const char = 'assets/character/';
+const scene = 'assets/scene/';
+
+const catalog = {
+  outfit:[
+    ['default','星辰啟程','initial'],['geometry-workwear','暖棕工作服','reward'],
+    ['sage','公平分配員洋裝','reward'],['mixing-atelier','魔法調配師洋裝','reward'],
+    ['fraction-dessert','分數甜點坊洋裝','reward'],['pearl-circle-explorer','珍珠白洋裝','reward'],
+    ['yellow-bird','黃色小鳥布偶裝','reward'],['red','草莓粉洋裝','shop'],['blue','天空藍洋裝','shop'],
+    ['air-explorer','奇妙的空氣','preview'],['yellow-raincoat','黃色雨衣','preview'],['cloud-ball-dress','雲朵蓬裙','preview'],
+    ['sky-blue-floral-mage','晴藍花紋魔導服','preview'],['white-night-star-mage','白夜星紋魔導服','preview'],
+    ['mint-star-mage','薄荷綠魔導服','preview'],['berry-star-mage','莓果紅魔導服','preview'],['butter-star-mage','奶油黃魔導服','preview']
+  ],
+  hair:[
+    ['long','及腰長髮','initial'],['braids','雙側麻花辮','initial'],['ponytail','高馬尾','initial'],['bun','丸子頭','initial'],
+    ['double-buns','雙丸子','reward'],['pink','粉色長髮','reward'],['silver','銀白大波浪','shop'],['gray','灰色大辮子','shop'],
+    ['anping-low-ponytail','低側馬尾','preview'],['side-braided-chignon','側編低盤髮','preview']
+  ],
+  accessory:[
+    ['none','無配件','initial'],['flower','紫色花飾','initial'],['hat','棕色三角帽','preview'],['clip','白色幾何髮夾','preview'],
+    ['sakura-beret','粉色貝雷帽','reward'],['sharing-basket','雙格分享籃','reward'],
+    ['pinwheel','風車髮夾','preview'],['coral-cloud-bag','珊瑚色雲朵包','preview'],['rain-cloud-hat','白雲雨滴帽','preview'],
+    ['raindrop-tiara','雨滴小皇冠','preview'],['star-pearl-pins','星星珍珠髮針','preview'],
+    ['sky-blue-wide-brim-hat','晴藍寬沿帽','preview'],['white-night-wide-brim-hat','白夜垂尖寬沿帽','preview'],
+    ['white-night-blue-flame-staff','藍焰魔杖','preview']
+  ]
+};
+const badges = {initial:'初始',reward:'學科獎勵',shop:'星星商店',preview:'尚未開放'};
+function isOwned(id,group){if(group==='initial')return true;try{return (JSON.parse(localStorage.getItem('wave-v5-owned-items-v1')||'[]')||[]).includes(id)}catch{return false}}
+function itemCondition(id,group){const lessonPrefixes=[['tamsui-',7],['anping-',8],['mataan-',9],['fox-',10],['spring-',11],['cat-',12]];if(group==='shop')return '尚未購買・星星商店價格待設定';const match=lessonPrefixes.find(([prefix])=>id.startsWith(prefix));return match?'第'+match[1]+'課獎勵・尚未解鎖':group==='reward'?'學科獎勵・尚未解鎖':'尚未開放・取得條件待設定'}
+function previewLocked(id,name,group){const d=document.getElementById('lockedPreview');d.querySelector('h2').textContent=name;d.querySelector('p').textContent=itemCondition(id,group);const img=d.querySelector('img');img.src=embedded[iconFor(id)]||'';d.showModal()}
+
+function load(path) {
+  if (!imageCache.has(path)) {
+    imageCache.set(path,new Promise((resolve,reject)=>{
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error(path));
+      image.src = embedded[path];
+    }));
+  }
+  return imageCache.get(path);
+}
+function routing() {
+  const isRoom = location.hash !== '#menu';
+  if(location.hash==='#shop')state.filter='shop';
+  room.hidden = !isRoom;
+  home.hidden = isRoom;
+  if (isRoom && layout) render();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',routing);
+routing();
+
+function iconFor(id) {
+  if (state.kind==='outfit') return 'assets/thumbs/'+id+'.png';
+  if (state.kind==='hair') return 'assets/thumbs/hair-'+id+'.png';
+  if (id!=='none') return 'assets/thumbs/item-'+id+'.png';
+  return null;
+}
+function updateCards() {
+  for (const button of document.querySelectorAll('[data-kind]')) button.setAttribute('aria-pressed',button.dataset.kind===state.kind);
+  for (const button of document.querySelectorAll('[data-filter]')) button.setAttribute('aria-pressed',button.dataset.filter===state.filter);
+  cards.replaceChildren();
+  const items = catalog[state.kind].filter(([, ,group])=>state.filter==='all'||group===state.filter);
+  if (!items.length) {
+    const empty = document.createElement('p');
+    empty.textContent = '這個分類暫無試穿項目';
+    empty.style.color = '#fff';
+    empty.style.gridColumn = '1 / -1';
+    cards.append(empty);
+  }
+  for (const [id,name,group] of items) {
+    const button=document.createElement('button');
+    button.className='card';
+    const owned=isOwned(id,group);button.classList.toggle('locked-item',!owned);
+    const active = state.kind==='outfit' ? state.outfit===id : state.kind==='hair' ? state.hair===id && state.outfit!=='yellow-bird' : id==='sharing-basket' ? state.bag : id==='none' ? !state.head && !state.bag && !state.natural.length : state.head===id || state.natural.includes(id);
+    button.setAttribute('aria-pressed',active);
+    const icon=iconFor(id);
+    if (icon) {
+      const image=document.createElement('img');
+      image.src=embedded[icon]; image.alt='';
+      button.append(image);
+    } else {
+      const mark=document.createElement('span');
+      mark.className='empty-mark'; mark.textContent='○'; mark.setAttribute('aria-hidden','true');
+      button.append(mark);
+    }
+    const title=document.createElement('strong');
+    title.textContent=name;
+    button.append(title);
+    if(id!=='none'){
+      const badge=document.createElement('small');
+      badge.textContent=owned?'已擁有':'🔒 '+(group==='shop'?'未購買':group==='preview'?'尚未開放':'未解鎖');
+      button.append(badge);
+    }
+    button.addEventListener('click',()=>{
+      if(!owned){previewLocked(id,name,group);return;}
+      select(id);
+      cards.querySelectorAll('button')[items.findIndex(([key])=>id===key)]?.focus({preventScroll:true});
+    });
+    cards.append(button);
+  }
+}
+function accessorySlot(id) {
+  const item=layout.naturalAccessories[id];
+  return id==='star-pearl-pins' ? id : item.placement;
+}
+function select(id) {
+  const item=catalog[state.kind].find(([key])=>key===id);if(!item||!isOwned(id,item[2]))return;
+  if (state.kind==='outfit') {
+    state.outfit=id;
+    if(id==='yellow-bird'){
+      state.head=null;
+      state.bag=false;
+    }
+  } else if (state.kind==='hair') {
+    if(state.outfit==='yellow-bird') state.outfit='default';
+    state.hair=id;
+  } else if (id==='none') {
+    state.head=null; state.bag=false; state.natural=[];
+  } else if (id==='sharing-basket') {
+    if (layout.outfitOverrides[state.outfit]?.hideHandheldAccessory) {
+      status.textContent='這套服裝無法試提分享籃。';
+      return;
+    }
+    state.bag=!state.bag;
+    state.natural=state.natural.filter(id=>accessorySlot(id)!=='held');
+  } else if (layout.naturalAccessories[id]) {
+    const item=layout.naturalAccessories[id];
+    if (state.outfit==='yellow-bird' && item.placement==='held') {
+      status.textContent='小鳥布偶裝是翅膀造型，無法手持配件。';
+      return;
+    }
+    if (state.natural.includes(id)) {
+      state.natural=state.natural.filter(key=>key!==id);
+    } else {
+      if (item.placement==='front') state.head=null;
+      if (item.placement==='held') state.bag=false;
+      state.natural=state.natural.filter(key=>accessorySlot(key)!==accessorySlot(id));
+      state.natural.push(id);
+    }
+  } else {
+    state.head=state.head===id?null:id;
+    state.natural=state.natural.filter(key=>layout.naturalAccessories[key].placement!=='front');
+  }
+  if(state.outfit==='yellow-bird') {
+    state.natural=state.natural.filter(key=>layout.naturalAccessories[key].placement!=='held');
+  }
+  render();
+}
+for (const b of document.querySelectorAll('[data-kind]')) b.onclick=()=>{
+  state.kind=b.dataset.kind; state.filter='all'; updateCards();
+};
+for (const b of document.querySelectorAll('[data-filter]')) b.onclick=()=>{
+  state.filter=b.dataset.filter; updateCards();
+};
+document.querySelector('#reset').onclick=()=>{
+  Object.assign(state,{kind:'outfit',filter:'all',outfit:'default',hair:'long',head:'flower',bag:false,natural:[]});
+  render();
+};
+
+const spriteSidePadding = 80;
+
+async function drawCharacter() {
+  const sprite=document.createElement('canvas');
+  sprite.width=390+2*spriteSidePadding;sprite.height=793;
+  const layer=sprite.getContext('2d');
+  layer.translate(spriteSidePadding,0);
+  const apply = async (name,x=0,y=0) => { if(name) layer.drawImage(await load(char+name),x,y); };
+  const {outfit, hair, head, bag}=state;
+  const selected=state.natural.map(id=>layout.naturalAccessories[id]);
+  const crownShift=reference=>Math.max(-15,Math.min(15,((layout.hairCrownY[hair] ?? 46)-(layout.hairCrownY[reference] ?? 46))*.65));
+  const applyAccessory=async item=>{
+    const crossFit=item.openHandFit;
+    const hand=crossFit && layout.handsByOutfit[outfit]?.[crossFit.side];
+    if (hand && item.outfit!==outfit) {
+      const image=await load(char+item.file);
+      const scale=crossFit.scale ?? 1;
+      const angle=crossFit.angle*Math.PI/180;
+      const [x,y]=hand, [ax,ay]=crossFit.anchor;
+      layer.save();
+      layer.translate(x,y);
+      layer.rotate(angle);
+      layer.scale(scale,scale);
+      layer.drawImage(image,-ax,-ay);
+      layer.restore();
+      await apply(item.crossOutfitGrip?.[outfit]);
+      return;
+    }
+    await apply(item.file,item.x ?? 0,(item.y ?? 0)+(item.hair ? crownShift(item.hair) : 0));
+    await apply(item.overlay);
+  };
+  const applyHead=async()=>{
+    if(!head) return;
+    const item=layout.accessories[head];
+    const point=item.positionsByHairstyle[hair];
+    const reference=Object.keys(item.positionsByHairstyle)[0];
+    const fallback=item.positionsByHairstyle[reference];
+    if(point || fallback) await apply(item.file,(point || fallback).x,point ? point.y : fallback.y+crownShift(reference));
+  };
+  const override=layout.outfitOverrides[state.outfit];
+  const face=layout.expressionFiles.smile;
+  if(override){
+    await apply(override.outfit);
+    if(override.fittedExpression){
+      await apply(override.fittedExpression);
+      await applyHead();
+      for (const item of selected) await applyAccessory(item);
+      return sprite;
+    }
+    const expression=document.createElement('canvas');
+    expression.width=390;expression.height=793;
+    const pen=expression.getContext('2d');
+    pen.drawImage(await load(char+face),override.expressionOffset.x,override.expressionOffset.y);
+    pen.globalCompositeOperation='destination-in';
+    pen.drawImage(await load(char+override.expressionAlphaMask),0,0);
+    layer.drawImage(expression,0,0);
+    await applyHead();
+    for (const item of selected) await applyAccessory(item);
+    return sprite;
+  }
+  const sleeve=layout.sleeveOverlaysByOutfitAndHairstyle[outfit]?.[hair];
+  const useFittedLongHair=hair==='long' && !sleeve;
+  const {front,back}=useFittedLongHair ? layout.longHairBehindClothes : layout.hairstyles[hair];
+  const holding=selected.find(item=>item.pose && item.outfit===outfit);
+  await apply(back);
+  await apply(holding?.pose || layout.outfitFiles[outfit]);
+  await apply(face);
+  for (const item of selected.filter(item=>item.placement==='underHair')) await apply(item.file);
+  if (hair==='silver' && front) {
+    const cheekHair=document.createElement('canvas');
+    cheekHair.width=390;cheekHair.height=793;
+    const hairLayer=cheekHair.getContext('2d');
+    hairLayer.drawImage(await load(char+front),0,0);
+    const faceMask=document.createElement('canvas');
+    faceMask.width=390;faceMask.height=793;
+    const mask=faceMask.getContext('2d');
+    mask.drawImage(await load(char+(holding?.pose || layout.outfitFiles[outfit])),0,0);
+    mask.globalCompositeOperation='destination-in';
+    const fade=mask.createLinearGradient(0,130,0,220);
+    for (const [position,opacity] of [[0,0],[0.23,1],[0.84,1],[1,0]]) {
+      fade.addColorStop(position,`rgba(0,0,0,${opacity})`);
+    }
+    mask.fillStyle=fade;
+    mask.fillRect(0,0,390,793);
+    hairLayer.globalCompositeOperation='destination-out';
+    hairLayer.drawImage(faceMask,0,0);
+    layer.drawImage(cheekHair,0,0);
+  } else {
+    await apply(front);
+  }
+  await apply(sleeve);
+  await applyHead();
+  if(bag){
+    const item=layout.accessories['sharing-basket'];
+    await apply(item.file,item.x,item.y);
+    await apply(item.handOverlaysByOutfit[outfit]);
+  }
+  for (const item of selected.filter(item=>item.placement!=='underHair')) await applyAccessory(item);
+  return sprite;
+}
+
+async function render() {
+  updateCards();
+  const version=++generation;
+  try{
+    const sprite=await drawCharacter();
+    if(version!==generation) return;
+    context.clearRect(0,0,1536,1024);
+    for (const [item,image] of scenery) context.drawImage(image,item.x,item.y);
+    const scale=460/390;
+    context.drawImage(sprite,250-spriteSidePadding*scale,54,sprite.width*scale,935);
+    status.textContent=catalog.outfit.find(([id])=>id===state.outfit)[1]+' · 試穿中';
+  }catch{
+    status.textContent='素材載入失敗，請重新整理。';
+  }
+}
+async function setup(){
+  try {
+    const get = async path => embedded[path];
+    const [character,roomLayout]=await Promise.all([get(char+'layout.json'),get(scene+'layout.json')]);
+    const parts=roomLayout.layers.filter(({file})=>file.startsWith('scene/'));
+    scenery=await Promise.all(parts.map(async item=>[item,await load(scene+item.file)]));
+    scenery.splice(3,0,[{x:0,y:0},await load(char+character.roomFootShadow.file)]);
+    layout=character;
+    for (const [kind,items] of Object.entries(character.chineseCatalog || {})) {
+      const ids=new Set(items.map(([id])=>id));
+      catalog[kind]=catalog[kind].filter(([id])=>!ids.has(id)).concat(items);
+    }
+    if(!room.hidden) await render();
+  } catch {
+    status.textContent='更衣室載入失敗，請重新整理。';
+  }
+}
+setup();
+</script><script src="music.js"></script><dialog id="lockedPreview"><h2></h2><img alt="服飾預覽"><p></p><button onclick="document.getElementById('lockedPreview').close()">返回衣櫃</button></dialog></body></html>
