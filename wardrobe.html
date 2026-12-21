@@ -154,7 +154,7 @@ const catalog = {
     ['sage','公平分配員洋裝','reward'],['mixing-atelier','魔法調配師洋裝','reward'],
     ['fraction-dessert','分數甜點坊洋裝','reward'],['pearl-circle-explorer','珍珠白洋裝','reward'],
     ['yellow-bird','黃色小鳥布偶裝','reward'],['red','草莓粉洋裝','shop'],['blue','天空藍洋裝','shop'],
-    ['air-explorer','奇妙的空氣','preview'],['yellow-raincoat','黃色雨衣','preview'],['cloud-ball-dress','雲朵蓬裙','preview'],
+    ['air-explorer','奇妙的空氣','reward'],['yellow-raincoat','黃色雨衣','reward'],['cloud-ball-dress','雲朵蓬裙','reward'],
     ['sky-blue-floral-mage','晴藍花紋魔導服','reward'],['white-night-star-mage','白夜星紋魔導服','preview'],
     ['mint-star-mage','薄荷綠魔導服','preview'],['berry-star-mage','莓果紅魔導服','reward'],['butter-star-mage','奶油黃魔導服','preview']
   ],
@@ -166,16 +166,17 @@ const catalog = {
   accessory:[
     ['none','無配件','initial'],['flower','紫色花飾','initial'],['hat','棕色三角帽','preview'],['clip','白色幾何髮夾','preview'],
     ['sakura-beret','粉色貝雷帽','reward'],['sharing-basket','雙格分享籃','reward'],
-    ['pinwheel','風車髮夾','preview'],['coral-cloud-bag','珊瑚色雲朵包','preview'],['rain-cloud-hat','白雲雨滴帽','preview'],
-    ['raindrop-tiara','雨滴小皇冠','preview'],['star-pearl-pins','星星珍珠髮針','preview'],
+    ['pinwheel','風車髮夾','reward'],['coral-cloud-bag','珊瑚色雲朵包','reward'],['rain-cloud-hat','白雲雨滴帽','reward'],
+    ['raindrop-tiara','雨滴小皇冠','reward'],['star-pearl-pins','星星珍珠髮針','preview'],
     ['sky-blue-wide-brim-hat','晴藍寬沿帽','reward'],['white-night-wide-brim-hat','白夜垂尖寬沿帽','preview'],
     ['white-night-blue-flame-staff','藍焰魔杖','preview']
   ]
 };
 const badges = {initial:'初始',reward:'學科獎勵',shop:'星星商店',preview:'尚未開放'};
 const socialRewards={'sky-blue-floral-mage':'s','sky-blue-wide-brim-hat':'s','berry-star-mage':'ss'};
-function isOwned(id,group){if(group==='initial')return true;if(socialRewards[id]){try{const d=JSON.parse(localStorage.getItem('wave-v5-social-v1')||'{}'),ex=d.exams||{};if(d.earned?.[socialRewards[id]]||(socialRewards[id]==='s'?ex[1]?.completed&&ex[2]?.completed:ex[1]?.best===100&&ex[2]?.best===100))return true}catch{}}try{return (JSON.parse(localStorage.getItem('wave-v5-owned-items-v1')||'[]')||[]).includes(id)}catch{return false}}
-function itemCondition(id,group){if(socialRewards[id])return socialRewards[id]==="s"?"社會 S級・完成兩份探索卷":"社會 SS級・兩份探索卷歷史最高分皆100分";const lessonPrefixes=[['tamsui-',7],['anping-',8],['mataan-',9],['fox-',10],['spring-',11],['cat-',12]];if(group==='shop')return '尚未購買・星星商店價格待設定';const match=lessonPrefixes.find(([prefix])=>id.startsWith(prefix));return match?'第'+match[1]+'課獎勵・尚未解鎖':group==='reward'?'學科獎勵・尚未解鎖':'尚未開放・取得條件待設定'}
+const natureRewards={'air-explorer':'air','pinwheel':'air','yellow-raincoat':'kitchen','coral-cloud-bag':'one','rain-cloud-hat':'both','cloud-ball-dress':'ss','raindrop-tiara':'ss'};
+function isOwned(id,group){if(natureRewards[id]){try{if(JSON.parse(localStorage.getItem('wave-v5-nature-v1')||'{}').earned?.[natureRewards[id]])return true}catch{}}if(group==='initial')return true;if(socialRewards[id]){try{const d=JSON.parse(localStorage.getItem('wave-v5-social-v1')||'{}'),ex=d.exams||{};if(d.earned?.[socialRewards[id]]||(socialRewards[id]==='s'?ex[1]?.completed&&ex[2]?.completed:ex[1]?.best===100&&ex[2]?.best===100))return true}catch{}}try{return (JSON.parse(localStorage.getItem('wave-v5-owned-items-v1')||'[]')||[]).includes(id)}catch{return false}}
+function itemCondition(id,group){if(natureRewards[id])return {'air':'自然・完成單元三','kitchen':'自然・完成單元四','one':'自然・完成任一進階考卷','both':'自然・完成兩份進階考卷','ss':'自然 SS・兩份進階考卷最高皆100分'}[natureRewards[id]];if(socialRewards[id])return socialRewards[id]==="s"?"社會 S級・完成兩份探索卷":"社會 SS級・兩份探索卷歷史最高分皆100分";const lessonPrefixes=[['tamsui-',7],['anping-',8],['mataan-',9],['fox-',10],['spring-',11],['cat-',12]];if(group==='shop')return '尚未購買・星星商店價格待設定';const match=lessonPrefixes.find(([prefix])=>id.startsWith(prefix));return match?'第'+match[1]+'課獎勵・尚未解鎖':group==='reward'?'學科獎勵・尚未解鎖':'尚未開放・取得條件待設定'}
 function previewLocked(id,name,group){const d=document.getElementById('lockedPreview');d.querySelector('h2').textContent=name;d.querySelector('p').textContent=itemCondition(id,group);const img=d.querySelector('img');img.src=embedded[iconFor(id)]||'';d.showModal()}
 
 function load(path) {
