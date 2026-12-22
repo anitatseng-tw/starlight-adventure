@@ -435,7 +435,7 @@ async function setup(){
     layout=character;
     for (const [kind,items] of Object.entries(character.chineseCatalog || {})) {
       const ids=new Set(items.map(([id])=>id));
-      catalog[kind]=catalog[kind].filter(([id])=>!ids.has(id)).concat(items);
+      catalog[kind]=catalog[kind].filter(([id])=>!ids.has(id)).concat(items.map(([id,name,group])=>[id,name,"reward"]));
     }
     if(!room.hidden) await render();
   } catch {

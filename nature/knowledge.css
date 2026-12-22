@@ -25,3 +25,17 @@
  #knowledgeBook .kb-contents button{font-size:14px;min-height:38px}
  #knowledgeBook .kb-image{height:auto;max-height:55dvh;padding:0}
 }
+
+/* Keep the entire book, including the raised bookmark, inside the viewport.
+   Explicit matching dimensions prevent dialog auto-height from shifting the center. */
+#knowledgeBook{
+  inset:auto;top:50dvh;left:50vw;margin:0;transform:translate(-50%,-50%);
+  width:min(94vw,148dvh,1600px);
+  height:min(52.875vw,83.25dvh,900px);
+  max-height:83.25dvh;
+}
+#knowledgeBook .kb-frame{width:100%;height:100%;aspect-ratio:auto}
+@media (orientation:portrait) and (max-width:800px){
+ #knowledgeBook{width:93vw;height:auto;max-height:88dvh;overflow:auto}
+ #knowledgeBook .kb-frame{height:auto;aspect-ratio:auto}
+}
