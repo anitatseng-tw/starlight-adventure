@@ -39,3 +39,44 @@
  #knowledgeBook{width:93vw;height:auto;max-height:88dvh;overflow:auto}
  #knowledgeBook .kb-frame{height:auto;aspect-ratio:auto}
 }
+#knowledgeBook .kb-tabs{position:absolute;left:4%;top:-1.5%;display:flex;gap:5px;z-index:3}
+#knowledgeBook .kb-tabs button{border:1px solid #b99b64;border-radius:7px 7px 0 0;background:#e7d7b9;color:#655071;padding:9px 16px;font-size:clamp(15px,2vw,24px);font-weight:bold;min-height:36px}
+#knowledgeBook .kb-tabs button[aria-selected=true]{background:#765783;color:#fff7e7}
+#knowledgeBook .kb-math{overflow:auto;min-height:0;padding:10px 25px 10px 16px;--sprite:url(../math/share-items.png);color:#493d33;text-align:left}
+#knowledgeBook .kb-math[hidden],#knowledgeBook .kb-image[hidden]{display:none}
+#knowledgeBook .kb-math p{line-height:1.6;margin:8px 0 16px}
+#knowledgeBook .kb-math h2,#knowledgeBook .kb-math h3{color:#3f586e;margin:0 0 10px}
+#knowledgeBook .kb-math .compare{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+#knowledgeBook .kb-math .compare section{border:1px solid #cbb88d;background:#fffaf0;border-radius:10px;padding:10px}
+#knowledgeBook .kb-math .rule{background:#eee3c7;border-left:4px solid #b38b4c;padding:12px;text-align:center;font-weight:bold;color:#78532f;margin:12px 0}
+#knowledgeBook .kb-math .demo-equation{text-align:center;font-size:30px;font-weight:bold;color:#3f586e;line-height:1.5}
+#knowledgeBook .kb-math .plate-list{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+#knowledgeBook .kb-math .plate{width:62px;min-height:62px;padding:8px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;background:radial-gradient(circle,#fff9e9 43%,#d1c8b0 45%,#e9e1cd 59%,#758fab 61%,#f7eee1 64%,#d1c9b6 67%,transparent 69%)}
+#knowledgeBook .kb-math .cookie{display:inline-block;width:18px;height:18px;background-image:var(--sprite);background-size:422.38% 197.11%;background-position:0 0;background-repeat:no-repeat;vertical-align:middle}
+#knowledgeBook .kb-math .leftovers{padding:7px;border:1px dashed #bc8b59;border-radius:8px;text-align:center;margin-top:8px;color:#936034}
+#knowledgeBook .kb-math .mini-label{font-size:13px;text-align:center}
+#knowledgeBook .kb-math .vertical{--cell:48px;display:grid;grid-template-columns:repeat(3,var(--cell)) minmax(75px,auto);grid-template-rows:repeat(4,var(--cell));align-items:center;justify-content:center;width:max-content;margin:12px auto;padding:10px;border:1px solid #cbbb91;border-radius:10px;font:700 32px sans-serif;color:#344f67;background:#fffaf0}
+#knowledgeBook .kb-math .digit{text-align:center;z-index:1}
+#knowledgeBook .kb-math .bracket{grid-column:2/4;grid-row:2;align-self:stretch;border-top:3px solid #5d5849;border-left:3px solid #5d5849;border-bottom-left-radius:45%;transform:translateX(-3px)}
+#knowledgeBook .kb-math .subtract{grid-column:2/4;grid-row:3;align-self:end;border-bottom:3px solid #5d5849}
+#knowledgeBook .kb-math .label{font-size:15px;padding-left:10px;color:#8a795e}
+#knowledgeBook .kb-math .divisor{color:#8b6190}
+#knowledgeBook .kb-math{font-size:clamp(15px,1.6vw,22px);line-height:1.5}
+@media(orientation:portrait) and (max-width:800px){#knowledgeBook .kb-tabs{top:8px;left:12px}#knowledgeBook .kb-math{max-height:55dvh;padding:8px}}
+#knowledgeBook .kb-math .plate{background-image:var(--sprite);background-size:422.38% 197.11%;background-position:33.14% 0%;background-repeat:no-repeat}
+
+/* Math-only: shared food illustrations and conventional division bracket. */
+#knowledgeBook .kb-math .vertical .bracket{display:block;width:100%;height:100%;grid-column:2/4;grid-row:2;align-self:stretch;border:0;border-radius:0;transform:none;overflow:visible;color:#5d5849;z-index:0}
+#knowledgeBook .kb-math .vertical{--cell:clamp(48px,5vw,65px);font-size:calc(var(--cell)*.68)}
+#knowledgeBook .kb-math .concept{margin:10px 0 16px;padding:14px;background:#fffaf0;border:1px solid #cbb88d;border-radius:12px}
+#knowledgeBook .kb-math h3.concept-title{font-size:clamp(19px,2.7vw,28px);font-weight:800;margin:19px 0 10px;color:#344f67}
+#knowledgeBook .kb-math .compare h3{font-size:clamp(17px,2vw,23px)}
+#knowledgeBook .kb-math .rule{font-size:clamp(20px,2.5vw,28px)}
+#knowledgeBook .kb-math .sprite-icon{display:inline-block;width:26px;height:auto;flex:none;background-image:var(--sprite);background-repeat:no-repeat;vertical-align:middle}
+#knowledgeBook .kb-math .food-groups{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:6px;margin:8px 0}
+#knowledgeBook .kb-math .food-group{min-width:70px;max-width:120px;background:#fffaf0;border:1px solid #d9c9a6;border-radius:9px;padding:5px;display:flex;flex-direction:column;gap:4px;align-items:center}
+#knowledgeBook .kb-math .food-container{display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;color:#67513c;font-weight:700;white-space:nowrap}
+#knowledgeBook .kb-math .container-icon{width:28px}
+#knowledgeBook .kb-math .food-pile{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:28px;max-width:100px}
+#knowledgeBook .kb-math .food-missing{font-size:13px;color:#a3584b}
+#knowledgeBook .kb-math .leftovers .sprite-icon{width:24px;margin:2px}
