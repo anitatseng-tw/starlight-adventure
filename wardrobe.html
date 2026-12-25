@@ -105,7 +105,7 @@ button[aria-pressed=true]{background:#75428d;color:#fff;box-shadow:inset 0 0 0 1
 }
 </style>
 
-<style>.card.locked-item img{filter:saturate(.5);opacity:.65}.card.locked-item small{color:#725138}#lockedPreview{border:3px double #c4a36e;border-radius:16px;background:#fff5e5;color:#654d39;text-align:center;width:min(360px,90vw);padding:20px}#lockedPreview::backdrop{background:#21172b88}#lockedPreview img{width:180px;max-width:100%;object-fit:contain}#lockedPreview button{padding:8px 22px;border:1px solid #b99a62;border-radius:9px;background:#9271af;color:white}</style></head>
+<style>.card.locked-item img{filter:saturate(.5);opacity:.65}.card.locked-item small{color:#725138}#lockedPreview{border:3px double #c4a36e;border-radius:16px;background:#fff5e5;color:#654d39;text-align:center;width:min(360px,90vw);padding:20px}#lockedPreview::backdrop{background:#21172b88}#lockedPreview img{width:180px;max-width:100%;object-fit:contain}#lockedPreview button{padding:8px 22px;border:1px solid #b99a62;border-radius:9px;background:#9271af;color:white}</style><script src="math-rewards.js"></script><style>.card .item-condition{font-size:clamp(10px,1.05vw,13px);display:block;white-space:normal;line-height:1.35;color:#725138;overflow-wrap:anywhere}.card{height:auto;min-height:0}.card img{max-width:100%;object-fit:contain}#shopBalance{font-size:12px;white-space:normal}</style></head>
 <body>
 <main>
 <section id="home" class="home" aria-labelledby="home-title">
@@ -126,7 +126,7 @@ button[aria-pressed=true]{background:#75428d;color:#fff;box-shadow:inset 0 0 0 1
         <button data-kind="outfit" aria-pressed="true">服裝</button><button data-kind="hair" aria-pressed="false">髮型</button><button data-kind="accessory" aria-pressed="false">配件</button>
       </div>
       <div class="categories" aria-label="取得來源">
-        <button data-filter="all" aria-pressed="true">全部</button><button data-filter="reward" aria-pressed="false">學科獎勵</button><button data-filter="shop" aria-pressed="false">星星商店</button>
+        <button data-filter="all" aria-pressed="true">全部</button><button data-filter="reward" aria-pressed="false">學科獎勵</button><button data-filter="shop" aria-pressed="false">星星商店</button><span id="shopBalance" hidden style="color:#f5dda7;font-weight:bold;align-self:center"></span>
       </div>
       <div id="cards" class="cards" aria-label="可試穿的素材"></div>
       <p id="status" role="status">正在載入更衣室素材…</p>
@@ -152,33 +152,53 @@ const catalog = {
   outfit:[
     ['default','星辰啟程','initial'],['geometry-workwear','暖棕工作服','reward'],
     ['sage','公平分配員洋裝','reward'],['mixing-atelier','魔法調配師洋裝','reward'],
-    ['fraction-dessert','分數甜點坊洋裝','reward'],['pearl-circle-explorer','珍珠白洋裝','reward'],
-    ['yellow-bird','黃色小鳥布偶裝','reward'],['red','草莓粉洋裝','shop'],['blue','天空藍洋裝','shop'],
+    ['fraction-dessert','分數甜點坊洋裝','reward'],['pearl-circle-explorer','珍珠白洋裝','shop'],
+    ['yellow-bird','黃色小鳥布偶裝','reward'],['red','草莓粉洋裝','reward'],['blue','天空藍洋裝','shop'],
     ['air-explorer','奇妙的空氣','reward'],['yellow-raincoat','黃色雨衣','reward'],['cloud-ball-dress','雲朵蓬裙','reward'],
-    ['sky-blue-floral-mage','晴藍花紋魔導服','reward'],['white-night-star-mage','白夜星紋魔導服','preview'],
-    ['mint-star-mage','薄荷綠魔導服','preview'],['berry-star-mage','莓果紅魔導服','reward'],['butter-star-mage','奶油黃魔導服','preview']
+    ['sky-blue-floral-mage','晴藍花紋魔導服','reward'],['white-night-star-mage','白夜星紋魔導服','shop'],
+    ['mint-star-mage','薄荷綠魔導服','shop'],['berry-star-mage','莓果紅魔導服','reward'],['butter-star-mage','奶油黃魔導服','shop']
   ],
   hair:[
     ['long','及腰長髮','initial'],['braids','雙側麻花辮','initial'],['ponytail','高馬尾','initial'],['bun','丸子頭','initial'],
-    ['double-buns','雙丸子','reward'],['pink','粉色長髮','reward'],['silver','銀白大波浪','shop'],['gray','灰色大辮子','shop'],
-    ['anping-low-ponytail','低側馬尾','preview'],['side-braided-chignon','側編低盤髮','preview']
+    ['double-buns','雙丸子','shop'],['pink','粉色長髮','shop'],['silver','銀白大波浪','shop'],['gray','灰色大辮子','shop'],
+    ['anping-low-ponytail','低側馬尾','shop'],['side-braided-chignon','側編低盤髮','shop']
   ],
   accessory:[
-    ['none','無配件','initial'],['flower','紫色花飾','initial'],['hat','棕色三角帽','preview'],['clip','白色幾何髮夾','preview'],
-    ['sakura-beret','粉色貝雷帽','reward'],['sharing-basket','雙格分享籃','reward'],
+    ['none','無配件','initial'],['flower','紫色花飾','initial'],['hat','棕色三角帽','shop'],['clip','白色幾何髮夾','shop'],
+    ['sakura-beret','粉色貝雷帽','shop'],['sharing-basket','雙格分享籃','shop'],
     ['pinwheel','風車髮夾','reward'],['coral-cloud-bag','珊瑚色雲朵包','reward'],['rain-cloud-hat','白雲雨滴帽','reward'],
-    ['raindrop-tiara','雨滴小皇冠','reward'],['star-pearl-pins','星星珍珠髮針','preview'],
-    ['sky-blue-wide-brim-hat','晴藍寬沿帽','reward'],['white-night-wide-brim-hat','白夜垂尖寬沿帽','preview'],
-    ['white-night-blue-flame-staff','藍焰魔杖','preview']
+    ['raindrop-tiara','雨滴小皇冠','reward'],['star-pearl-pins','星星珍珠髮針','shop'],
+    ['sky-blue-wide-brim-hat','晴藍寬沿帽','reward'],['white-night-wide-brim-hat','白夜垂尖寬沿帽','shop'],
+    ['white-night-blue-flame-staff','藍焰魔杖','shop']
   ]
 };
 const badges = {initial:'初始',reward:'學科獎勵',shop:'星星商店',preview:'尚未開放'};
 const socialRewards={'sky-blue-floral-mage':'s','sky-blue-wide-brim-hat':'s','berry-star-mage':'ss'};
 const natureRewards={'air-explorer':'air','pinwheel':'air','yellow-raincoat':'kitchen','coral-cloud-bag':'one','rain-cloud-hat':'both','cloud-ball-dress':'ss','raindrop-tiara':'ss'};
 function isOwned(id,group){if(natureRewards[id]){try{if(JSON.parse(localStorage.getItem('wave-v5-nature-v1')||'{}').earned?.[natureRewards[id]])return true}catch{}}if(group==='initial')return true;if(socialRewards[id]){try{const d=JSON.parse(localStorage.getItem('wave-v5-social-v1')||'{}'),ex=d.exams||{};if(d.earned?.[socialRewards[id]]||(socialRewards[id]==='s'?ex[1]?.completed&&ex[2]?.completed:ex[1]?.best===100&&ex[2]?.best===100))return true}catch{}}try{return (JSON.parse(localStorage.getItem('wave-v5-owned-items-v1')||'[]')||[]).includes(id)}catch{return false}}
-function itemCondition(id,group){if(natureRewards[id])return {'air':'自然・完成單元三','kitchen':'自然・完成單元四','one':'自然・完成任一進階考卷','both':'自然・完成兩份進階考卷','ss':'自然 SS・兩份進階考卷最高皆100分'}[natureRewards[id]];if(socialRewards[id])return socialRewards[id]==="s"?"社會 S級・完成兩份探索卷":"社會 SS級・兩份探索卷歷史最高分皆100分";const lessonPrefixes=[['tamsui-',7],['anping-',8],['mataan-',9],['fox-',10],['spring-',11],['cat-',12]];if(group==='shop')return '尚未購買・星星商店價格待設定';const match=lessonPrefixes.find(([prefix])=>id.startsWith(prefix));return match?'第'+match[1]+'課獎勵・尚未解鎖':group==='reward'?'學科獎勵・尚未解鎖':'尚未開放・取得條件待設定'}
-function previewLocked(id,name,group){const d=document.getElementById('lockedPreview');d.querySelector('h2').textContent=name;d.querySelector('p').textContent=itemCondition(id,group);const img=d.querySelector('img');img.src=embedded[iconFor(id)]||'';d.showModal()}
+const CHINESE_SETS=[["tamsui-golden-waves","tamsui-loops","tamsui-iron-egg-ornament","tamsui-lotus-basket"],["anping-explorer","anping-low-ponytail","anping-arch-beret","anping-arch-clip","anping-laneway-cat"],["mataan-wetland-explorer","mataan-half-up","mataan-bamboo-droplet-clip","mataan-palakaw-model"],["fox-story-cloak","fox-story-plush"],["spring-petal-dress","spring-low-chignon","spring-floral-spray","spring-dewdrop-lantern"],["cat-imitation","cat-bob","cat-ear-band","cat-puppet-ginger","cat-puppet-tabby","cat-puppet-tuxedo"]];
+const CHINESE_TITLES=['淡水小鎮','安平古堡參觀記','馬太鞍的巴拉告','狐狸的故事','巨人的花園','模仿貓'];
+const SHOP_PRICES={outfit:40,hair:20,accessory:12};
+const initialIDs=new Set(['default','long','braids','ponytail','bun','none','flower']);
+function classify(id){return initialIDs.has(id)?'initial':(CHINESE_SETS.some(set=>set.includes(id))||window.WaveMathRewards?.units.some(u=>u.outfit===id)||id==='yellow-bird'||natureRewards[id]||socialRewards[id])?'reward':'shop'}
+function normalizeCatalog(){for(const kind of Object.keys(catalog))catalog[kind]=catalog[kind].map(([id,name])=>[id,name,classify(id)])}
 
+function wallet(){try{return JSON.parse(localStorage.getItem('wave-ch1-v1')||'null')||{level:1,xp:0,coins:0}}catch{return {level:1,xp:0,coins:0}}}
+function itemCondition(id,group,kind=state.kind){
+ if(group==='initial')return '初始免費獲得';
+ if(group==='shop')return '星星商店・'+SHOP_PRICES[kind]+' 顆星星';
+ let m=window.WaveMathRewards?.units.find(u=>u.outfit===id);
+ if(m)return '星辰智慧館・第'+m.n+'單元（'+['角與形狀','除法','公升和毫升','分數','圓'][m.n-5]+'）全部講義練習完成';
+ if(id==='yellow-bird')return '星辰智慧館・兩份進階綜合評量皆交卷';
+ if(natureRewards[id])return '翡翠鍊金工房・'+{'air':'完成單元三「空氣」評量','kitchen':'完成單元四「廚房科學」評量','one':'完成任一進階考卷','both':'完成兩份進階考卷','ss':'兩份進階考卷歷史最高皆100分'}[natureRewards[id]];
+ if(socialRewards[id])return '時光探索館・'+(socialRewards[id]==='s'?'完成兩份探索卷':'兩份探索卷歷史最高皆100分');
+ const n=CHINESE_SETS.findIndex(set=>set.includes(id));if(n>=0)return '花語圖書館・第'+(n+7)+'課《'+CHINESE_TITLES[n]+'》全部學習任務完成（100%）';
+ return '取得條件未設定';
+}
+function previewLocked(id,name,group){const d=document.getElementById('lockedPreview');d.querySelector('h2').textContent=name;d.querySelector('p').textContent=itemCondition(id,group)+(group==='shop'?'｜目前持有 '+Math.max(0,Number(wallet().coins)||0)+' 顆':'');const img=d.querySelector('img');img.src=embedded[iconFor(id)]||'';const buy=d.querySelector('#shopBuy');buy.hidden=group!=='shop';buy.disabled=Number(wallet().coins||0)<SHOP_PRICES[state.kind];buy.textContent=buy.disabled?'星星不足':'購買・'+SHOP_PRICES[state.kind]+' 顆星星';buy.onclick=()=>purchase(id,name,state.kind);d.showModal()}
+function purchase(id,name,kind){let item=catalog[kind].find(x=>x[0]===id);if(!item||item[2]!=='shop'||isOwned(id,'shop'))return;let w=wallet(),cost=SHOP_PRICES[kind],coins=Math.max(0,Number(w.coins)||0);if(coins<cost)return;if(!confirm('確定花費 '+cost+' 顆星星購買「'+name+'」？'))return;let own;try{own=JSON.parse(localStorage.getItem('wave-v5-owned-items-v1')||'[]');if(!Array.isArray(own))return;localStorage.setItem('wave-ch1-v1',JSON.stringify({...w,coins:coins-cost}));try{localStorage.setItem('wave-v5-owned-items-v1',JSON.stringify([...new Set([...own,id])]))}catch(e){localStorage.setItem('wave-ch1-v1',JSON.stringify(w));throw e}document.getElementById('lockedPreview').close();updateCards();select(id)}catch(e){alert('購買未完成，請重新整理後確認星星與衣櫃。')}}
+
+normalizeCatalog();
 function load(path) {
   if (!imageCache.has(path)) {
     imageCache.set(path,new Promise((resolve,reject)=>{
@@ -210,7 +230,7 @@ function iconFor(id) {
 function updateCards() {
   for (const button of document.querySelectorAll('[data-kind]')) button.setAttribute('aria-pressed',button.dataset.kind===state.kind);
   for (const button of document.querySelectorAll('[data-filter]')) button.setAttribute('aria-pressed',button.dataset.filter===state.filter);
-  cards.replaceChildren();
+  cards.replaceChildren();const balance=document.getElementById('shopBalance');if(balance){balance.hidden=state.filter!=='shop';balance.textContent='目前持有：'+Math.max(0,Number(wallet().coins)||0)+' 顆星星'}
   const items = catalog[state.kind].filter(([, ,group])=>state.filter==='all'||group===state.filter);
   if (!items.length) {
     const empty = document.createElement('p');
@@ -238,10 +258,10 @@ function updateCards() {
     const title=document.createElement('strong');
     title.textContent=name;
     button.append(title);
-    if(id!=='none'){
+    {
       const badge=document.createElement('small');
-      badge.textContent=owned?'已擁有':'🔒 '+(group==='shop'?'未購買':group==='preview'?'尚未開放':'未解鎖');
-      button.append(badge);
+      badge.textContent=owned?'已擁有':group==='shop'?'★ '+SHOP_PRICES[state.kind]+' 星星':'🔒 未解鎖';
+      button.append(badge);const condition=document.createElement('small');condition.className='item-condition';condition.textContent=itemCondition(id,group);button.append(condition);
     }
     button.addEventListener('click',()=>{
       if(!owned){previewLocked(id,name,group);return;}
@@ -299,7 +319,7 @@ function select(id) {
   render();
 }
 for (const b of document.querySelectorAll('[data-kind]')) b.onclick=()=>{
-  state.kind=b.dataset.kind; state.filter='all'; updateCards();
+  state.kind=b.dataset.kind; updateCards();
 };
 for (const b of document.querySelectorAll('[data-filter]')) b.onclick=()=>{
   state.filter=b.dataset.filter; updateCards();
@@ -435,12 +455,12 @@ async function setup(){
     layout=character;
     for (const [kind,items] of Object.entries(character.chineseCatalog || {})) {
       const ids=new Set(items.map(([id])=>id));
-      catalog[kind]=catalog[kind].filter(([id])=>!ids.has(id)).concat(items.map(([id,name,group])=>[id,name,"reward"]));
+      catalog[kind]=catalog[kind].filter(([id])=>!ids.has(id)).concat(items.map(([id,name,group])=>[id,name,classify(id)]));
     }
-    if(!room.hidden) await render();
+    normalizeCatalog();if(!room.hidden) await render();
   } catch {
     status.textContent='更衣室載入失敗，請重新整理。';
   }
 }
 setup();
-</script><script src="music.js?v=20261222-2"></script><dialog id="lockedPreview"><h2></h2><img alt="服飾預覽"><p></p><button onclick="document.getElementById('lockedPreview').close()">返回衣櫃</button></dialog></body></html>
+</script><script src="music.js?v=20261225-1"></script><dialog id="lockedPreview"><h2></h2><img alt="服飾預覽"><p></p><button id="shopBuy" hidden>購買</button><button onclick="document.getElementById('lockedPreview').close()">返回衣櫃</button></dialog></body></html>

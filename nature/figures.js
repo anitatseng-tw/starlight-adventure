@@ -50,7 +50,7 @@ function drawFigure(canvas,kind){
   let x=380,y=24,w=96,h=256;shade(x+w/2,292,70,9);ellipse(x+w/2,285,63,9,'#c6dfe6','#7297a6');
   rect(x,y,w,h,glass(x,y,w),rim,2);let mid=148;path(p=>{p.moveTo(x+3,mid-11);p.quadraticCurveTo(x+w/2,mid+11,x+w-3,mid-11);p.lineTo(x+w-3,y+h-3);p.lineTo(x+3,y+h-3);p.closePath()},water(x,y,w),null);
   path(p=>{p.moveTo(x+3,mid-11);p.quadraticCurveTo(x+w/2,mid+11,x+w-3,mid-11)},null,'#629bad',2.4);
-  ellipse(x+w/2,y,w/2,7,'#f4fbfc80',rim);for(let i=0;i<=10;i++){let yy=28+i*24;line(x+2,yy,x+2+(i%2===0?30:14),yy,'#415d66');if(i%2===0)txt(50-i*5,x-25,yy,17)}txt('mL',x-24,13,15);
+  ellipse(x+w/2,y,w/2,7,'#f4fbfc80',rim);for(let i=0;i<=10;i++){let yy=28+i*24;line(x+2,yy,x+2+(i%2===0?30:14),yy,'#415d66');if(i%2===0)txt(50-i*5,x-25,yy,17)}txt('ml',x-24,13,15);
   [75,148,226].forEach((yy,i)=>{c.setLineDash([5,6]);line(610,yy,x+w/2,148,'#8d806a',1.5);c.setLineDash([]);path(p=>{p.moveTo(610,yy);p.quadraticCurveTo(631,yy-14,652,yy);p.quadraticCurveTo(631,yy+13,610,yy)},'#fffdf7','#6d5846',1.6);ellipse(629,yy,6,7,'#705440','#58483e');txt(['A','B','C'][i],684,yy,23)})
  }else if(kind==='flags'){
   const drawn=source('air-2',[425,150,77,98],[165,40,190,230])&source('air-2',[592,150,110,99],[535,40,235,230]);
